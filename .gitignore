@@ -14,4 +14,5 @@
 
 # Quickshell
 !/quickshell/
+!/quickshell/advent/
 !/quickshell/advent/**
