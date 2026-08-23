@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24">
+
+    <g
+        fill="none"
+        stroke="#FDF3D3"
+        stroke-width="1.4">
+
+        <circle cx="12" cy="12" r="10"/>
+        <circle cx="12" cy="12" r="6.5"/>
+        <circle cx="12" cy="12" r="3"/>
+    </g>
+</svg>
