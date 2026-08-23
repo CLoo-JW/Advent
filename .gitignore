@@ -1,0 +1,17 @@
+# Ignore everything by default
+*
+
+# Track this file
+!/.gitignore
+
+# Hyprland
+!/hypr/
+!/hypr/**
+
+# Terminal
+!/kitty/
+!/kitty/**
+
+# Quickshell
+!/quickshell/
+!/quickshell/advent/**
