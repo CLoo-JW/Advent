@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24">
+
+    <g
+        fill="none"
+        stroke="#FF85FF"
+        stroke-width="1.6"
+        stroke-linecap="round"
+        stroke-linejoin="round">
+
+        <!-- Microphone body -->
+        <rect
+            x="9"
+            y="2"
+            width="6"
+            height="13"
+            rx="3"
+        />
+
+        <!-- Left microphone pickup curve -->
+        <path
+            d="M5 10
+               V12
+               C5 16
+               8 19
+               12 19"
+        />
+
+        <!-- Right microphone pickup curve -->
+        <path
+            d="M12 19
+               C16 19
+               19 16
+               19 12
+               V10"
+        />
+
+        <!-- Microphone stand -->
+        <line
+            x1="12"
+            y1="19"
+            x2="12"
+            y2="22"
+        />
+
+        <!-- Stand base -->
+        <line
+            x1="8"
+            y1="22"
+            x2="16"
+            y2="22"
+        />
+
+        <!-- Mute slash -->
+        <line
+            x1="3"
+            y1="3"
+            x2="21"
+            y2="21"
+        />
+
+    </g>
+</svg>

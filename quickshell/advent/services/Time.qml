@@ -1,0 +1,17 @@
+// Date edited: 28/08/2026
+
+
+pragma Singleton
+
+import Quickshell
+import QtQuick
+
+Singleton {
+    readonly property string time: Qt.formatDateTime(clock.date, "dddd, d MMMM   h:mm AP")
+    
+    // Gets current time every minute
+    SystemClock {
+        id: clock
+        precision: SystemClock.Minutes
+    }
+}

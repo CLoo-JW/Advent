@@ -14,11 +14,9 @@ GAMES        = "steam"
 DISCORD      = "vesktop"
 
 
--- -- Monitors
--- MONITOR1 = ""
--- MONITOR2 = ""
--- MONITOR3 = ""
--- PRIMARY_MONITOR = MONITOR1
+-- Monitors
+PRIMARY_MONITOR = "HDMI-A-2"
+SECONDARY_MONITOR = "DP-1"
 
 -- Workspaces
 NUM_WPM = 5 -- Number of workspaces per monitor (Max 10)

@@ -1,11 +1,16 @@
--- Date editied: 21/08/2026
+-- Date editied: 27/08/2026
 
 
 -- Window decoration
 hl.config({
     general = { -- General window -- [[ CHANGE WHEN THEME IS DECIDED ]] --
         gaps_in = 5, -- Between windows   
-        gaps_out = 10, -- Between screen
+        gaps_out = { -- Between screen edges
+            top = 2,
+            right = 10,
+            bottom = 8,
+            left = 10,
+        }, 
 
         border_size = 2,
         extend_border_grab_area = 20, -- Clickable border area

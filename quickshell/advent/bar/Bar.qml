@@ -1,4 +1,4 @@
-// Date edited: 24/08/2026
+// Date edited: 27/08/2026
 
 
 import Quickshell
@@ -60,9 +60,12 @@ Scope {
                             anchors {
                                 left: parent.left
                                 verticalCenter: parent.verticalCenter
+                                leftMargin: -10
                             }
 
-                            // Search, stats and media
+                            Search {}
+
+                            // stats and media
                         }
                     }
 
@@ -71,55 +74,24 @@ Scope {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
 
-                        Rectangle {
-                            id: outerWorkspaceBox
+                        // Rectangle {
+                        //     anchors.fill: parent
+                        //     color: "transparent"
+                        //     border.width: 1
+                        //     border.color: "red"
+                        // }
 
-                            anchors {
-                                horizontalCenter: parent.horizontalCenter
-                                bottom: parent.bottom
-                            }
+                        // Workspaces
+                        Workspaces {
+                            anchors.centerIn: parent
 
-                            implicitHeight: innerWorkspaceBox.implicitHeight + 6
-                            implicitWidth: innerWorkspaceBox.implicitWidth + 7
+                            screen: barWindow.screen
 
-                            radius: 50
-
-                            color: Qt.rgba(
-                                Colours.background.r,
-                                Colours.background.g,
-                                Colours.background.b,
-                                0.75
-                            )
-
-                            Rectangle {
-                                id: innerWorkspaceBox
-
-                                anchors.centerIn: parent
-
-                                implicitHeight: 32
-                                implicitWidth: 190
-
-                                radius: 50
-
-                                color: Qt.rgba(
-                                    Colours.surface.r,
-                                    Colours.surface.g,
-                                    Colours.surface.b,
-                                    0.9
-                                )
-
-                                // Workspaces
-                                Workspaces {
-                                    anchors.centerIn: parent
-
-                                    screen: barWindow.screen
-
-                                    workspaceIds:
-                                        barWindow.screen.name == "HDMI-A-2"
-                                        ? [1, 2, 3, 4, 5]
-                                        : [6, 7, 8, 9, 10]
-                                }
-                            }
+                            // Bind workspaces to monitor starting with main
+                            workspaceIds:
+                                barWindow.screen.name == "HDMI-A-2"
+                                ? [1, 2, 3, 4, 5]
+                                : [6, 7, 8, 9, 10]
                         }
                     }
 
@@ -132,9 +104,18 @@ Scope {
                             anchors {
                                 right: parent.right
                                 verticalCenter: parent.verticalCenter
+                                rightMargin: -10
                             }
 
-                            // Power, date/time, audio, network, notification, tray
+                            spacing: Theme.widgetSpacing
+
+                            Control {}
+
+                            Clock {}
+
+                            Power {}
+
+                            // date/time, audio, network, notification, tray
                         }
                     }
                 }
