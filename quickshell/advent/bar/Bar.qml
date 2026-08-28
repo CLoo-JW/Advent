@@ -63,7 +63,7 @@ Scope {
                                 leftMargin: -10
                             }
 
-                            Search {}
+                            Menu {}
 
                             // stats and media
                         }

@@ -23,7 +23,7 @@ Rectangle {
         Colours.background.r,
         Colours.background.g,
         Colours.background.b,
-        0.60
+        Theme.outerContainerOpacity
     )
 
     RectangularShadow {
@@ -59,8 +59,15 @@ Rectangle {
                 Colours.surface.r,
                 Colours.surface.g,
                 Colours.surface.b,
-                1
+                Theme.innerContainerOpacity
             )
+
+        Behavior on color {
+            ColorAnimation {
+                duration: Theme.containerHighlightDuration
+                easing.type: Easing.OutSine
+            }
+        }
 
         anchors.horizontalCenterOffset: -0.5
 
@@ -70,41 +77,98 @@ Rectangle {
                 verticalCenter: parent.verticalCenter
             }
 
-            spacing: 6
+            spacing: Theme.clockSpacing
 
-            IconImage {
+            Item {
+                implicitWidth: Theme.clickIconSize
+                implicitHeight: Theme.clickIconSize
 
-                implicitSize: 21
+                // Normal icon
+                IconImage {
+                    implicitSize: Theme.clickIconSize
 
-                source: 
-                    mouseArea.containsMouse
-                    ? "file://" + Quickshell.shellPath("assets/calendarIconHover.svg")
-                    : "file://" + Quickshell.shellPath("assets/calendarIcon.svg")
+                    source: "file://" + Quickshell.shellPath("assets/calendarIcon.svg")
+
+                    opacity:
+                        mouseArea.containsMouse
+                        ? 0.0
+                        : 1.0
+
+                    Behavior on opacity {
+                        NumberAnimation {
+                            duration: Theme.iconSwitchDuration
+                            easing.type: Easing.OutSine
+                        }
+                    }
+                }
+
+                // Hover icon
+                IconImage {
+                    implicitSize: Theme.clickIconSize
+
+                    source: "file://" + Quickshell.shellPath("assets/calendarIconHover.svg")
+
+                    opacity:
+                        mouseArea.containsMouse
+                        ? 1.0
+                        : 0.0
+
+                    Behavior on opacity {
+                        NumberAnimation {
+                            duration: Theme.iconSwitchDuration
+                            easing.type: Easing.OutSine
+                        }
+                    }
+                }
+            }
+            
+
+            Item {
+                implicitWidth: separator.width
+                implicitHeight: separator.height
+
+                Rectangle {
+                    id: separator
+
+                    width: 1.8
+                    height: 14
+
+                    radius: 50
+
+                    color: Colours.tertiary
+                }
             }
 
-            Rectangle {
-                width: 1.8
-                height: 14
+            Item {
+                implicitWidth: Theme.clockTextWidth
+                implicitHeight: Theme.clickIconSize
 
-                radius: 50
+                // Layout.leftMargin: 6
 
-                color: Colours.tertiary
+                Text {
+                    anchors.fill: parent
+
+                    text: Time.time
+
+                    color: Colours.text
+
+                    font.family: Theme.fontFamily
+                    font.pixelSize: Theme.fontSizeNormal
+                    font.weight: Font.Medium
+
+                    verticalAlignment: Text.AlignVCenter
+                    horizontalAlignment: Text.AlignHCenter
+                }
             }
+            
+        }
 
-            Text {
+        FontMetrics {
+            id: clockFontMetrics
 
-                text: Time.time
-
-                color: Colours.text
-
-                font.family: Theme.fontFamily
-                font.pixelSize: Theme.fontSizeNormal
-                font.weight: Font.Medium
-
-                verticalAlignment: Text.AlignVCenter
-                horizontalAlignment: Text.AlignHCenter
-
-            }
+            font.family: Theme.fontFamily
+            font.pixelSize: Theme.fontSizeNormal
+            font.weight: Font.Medium
         }
 
         // Mouse interaction

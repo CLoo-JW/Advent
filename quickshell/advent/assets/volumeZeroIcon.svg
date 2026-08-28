@@ -2,11 +2,12 @@
 
 <svg
     xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 24 24">
+    viewBox="2 1 20.5 20.5"
+    shape-rendering="geometricPrecision">
 
     <g
         fill="none"
-        stroke="#FF85FF"
+        stroke="#E74575"
         stroke-width="1.5"
         stroke-linecap="round"
         stroke-linejoin="round">

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="5 6 14 12"
+    shape-rendering="geometricPrecision">
+
+    <defs>
+        <filter
+            id="glow"
+            x="-50%"
+            y="-50%"
+            width="200%"
+            height="200%">
+
+            <feGaussianBlur
+                in="SourceGraphic"
+                stdDeviation="1.2"
+                result="blur"
+            />
+
+            <feFlood
+                flood-color="#FF85FF"
+                flood-opacity="0.8"
+                result="glowColor"
+            />
+
+            <feComposite
+                in="glowColor"
+                in2="blur"
+                operator="in"
+                result="coloredGlow"
+            />
+
+            <feMerge>
+                <feMergeNode in="coloredGlow"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+
+    <g
+        fill="none"
+        stroke="#FF85FF"
+        stroke-width="1.1"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        filter="url(#glow)">
+
+        <!-- Ethernet / RJ45 plug outline -->
+        <path
+            d="M6.5 7.5
+               H17.5
+               V13.5
+               H15.5
+               V16.5
+               H8.5
+               V13.5
+               H6.5
+               Z"
+        />
+
+        <!-- Contact pins -->
+        <line x1="9.5"  y1="8.5" x2="9.5"  y2="10.5"/>
+        <line x1="12"   y1="8.5" x2="12"   y2="10.5"/>
+        <line x1="14.5" y1="8.5" x2="14.5" y2="10.5"/>
+
+    </g>
+</svg>

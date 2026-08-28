@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="2 1 20.5 20.5"
+    shape-rendering="geometricPrecision">
+
+    <defs>
+        <filter
+            id="glow"
+            x="-50%"
+            y="-50%"
+            width="200%"
+            height="200%">
+
+            <feGaussianBlur
+                in="SourceGraphic"
+                stdDeviation="1.2"
+                result="blur"
+            />
+
+            <feFlood
+                flood-color="#E74575"
+                flood-opacity="0.85"
+                result="glowColor"
+            />
+
+            <feComposite
+                in="glowColor"
+                in2="blur"
+                operator="in"
+                result="coloredGlow"
+            />
+
+            <feMerge>
+                <feMergeNode in="coloredGlow"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+
+    <g
+        fill="none"
+        stroke="#E74575"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        filter="url(#glow)">
+
+        <!-- Speaker -->
+        <path
+            d="M4 9
+               H7
+               L12 4
+               V20
+               L7 15
+               H4
+               Z"
+        />
+
+        <!-- Inner sound wave -->
+        <path
+            d="M16 9
+               C16.7 9.8 17 10.8 17 12
+               C17 13.2 16.7 14.2 16 15"
+        />
+
+        <!-- Outer sound wave -->
+        <path
+            d="M18 5.3
+               C19.9 7 21 9.4 21 12
+               C21 14.6 19.9 17 18 18.7"
+        />
+
+        <!-- Mute slash -->
+        <line
+            x1="4.5"
+            y1="4.5"
+            x2="20.5"
+            y2="19.5"
+        />
+
+    </g>
+</svg>

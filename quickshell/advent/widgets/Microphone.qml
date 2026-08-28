@@ -15,19 +15,21 @@ Rectangle {
     id: root
 
     implicitHeight: Theme.innerHeight
-    implicitWidth: 69
+    implicitWidth: Theme.microphoneInnerWidth
 
     radius: Theme.containerRadius
 
     color:
         mouseArea.containsMouse
         ? Colours.surfaceVariant
-        : Qt.rgba(
-            Colours.surface.r,
-            Colours.surface.g,
-            Colours.surface.b,
-            1
-        )
+        : "transparent"
+    
+    Behavior on color {
+        ColorAnimation {
+            duration: Theme.containerHighlightDuration
+            easing.type: Easing.OutSine
+        }
+    }
 
     anchors.horizontalCenterOffset: -0.5
 
@@ -39,23 +41,58 @@ Rectangle {
 
         spacing: 3
 
-        IconImage {
+        Item {
+            implicitWidth: Theme.microphoneIconSize
+            implicitHeight: Theme.microphoneIconSize
 
-            implicitSize: 16
+            // Normal icons
+            IconImage {
+                implicitSize: Theme.microphoneIconSize
 
-            source: 
-                Audio.inputMuted
-                ? mouseArea.containsMouse
-                    ? "file://" + Quickshell.shellPath("assets/microphoneMutedIconHover.svg")
-                    : "file://" + Quickshell.shellPath("assets/microphoneMutedIcon.svg")
-                : mouseArea.containsMouse
-                    ? "file://" + Quickshell.shellPath("assets/microphoneIconHover.svg")
+                source: 
+                    Audio.inputMuted || Audio.inputZero
+                    ? "file://" + Quickshell.shellPath("assets/microphoneMutedIcon.svg")
                     : "file://" + Quickshell.shellPath("assets/microphoneIcon.svg")
+
+                opacity:
+                    mouseArea.containsMouse
+                    ? 0.0
+                    : 1.0
+
+                Behavior on opacity {
+                    NumberAnimation {
+                        duration: Theme.iconSwitchDuration
+                        easing.type: Easing.OutSine
+                    }
+                }
+            }
+
+            // Hover icons
+            IconImage {
+                implicitSize: Theme.microphoneIconSize
+
+                source: 
+                    Audio.inputMuted || Audio.inputZero
+                    ? "file://" + Quickshell.shellPath("assets/microphoneMutedIconHover.svg")
+                    : "file://" + Quickshell.shellPath("assets/microphoneIconHover.svg")
+
+                opacity:
+                    mouseArea.containsMouse
+                    ? 1.0
+                    : 0.0
+
+                Behavior on opacity {
+                    NumberAnimation {
+                        duration: Theme.iconSwitchDuration
+                        easing.type: Easing.OutSine
+                    }
+                }
+            }
         }
 
         Rectangle {
             width: 1.8
-            height: 9
+            height: 11
 
             radius: 50
 
@@ -63,6 +100,7 @@ Rectangle {
         }
 
         Text {
+            Layout.preferredWidth: Theme.microphoneTextWidth
 
             text: Audio.inputPercent + "%"
 

@@ -22,7 +22,7 @@ Rectangle {
         Colours.background.r,
         Colours.background.g,
         Colours.background.b,
-        0.60
+        Theme.outerContainerOpacity
     )
 
     RectangularShadow {
@@ -58,8 +58,15 @@ Rectangle {
                 Colours.surface.r,
                 Colours.surface.g,
                 Colours.surface.b,
-                1
+                Theme.innerContainerOpacity
             )
+
+        Behavior on color {
+            ColorAnimation {
+                duration: Theme.containerHighlightDuration
+                easing.type: Easing.OutSine
+            }
+        }
 
         anchors.horizontalCenterOffset: -0.5
 
@@ -73,17 +80,55 @@ Rectangle {
 
             color: "transparent"
 
-            // set workspace icon
-            IconImage {
+            Item {
                 anchors.centerIn: parent
 
-                implicitSize: Theme.powerButtonIconSize
+                implicitWidth: Theme.powerButtonIconSize
+                implicitHeight: Theme.powerButtonIconSize
 
-                source: 
-                    mouseArea.containsMouse
-                    ? "file://" + Quickshell.shellPath("assets/powerIconHover.svg")
-                    : "file://" + Quickshell.shellPath("assets/powerIcon.svg")
+                // Normal icon
+                IconImage {
+                    anchors.centerIn: parent
+
+                    implicitSize: Theme.powerButtonIconSize
+
+                    source: "file://" + Quickshell.shellPath("assets/powerIcon.svg")
+
+                    opacity:
+                        mouseArea.containsMouse
+                        ? 0.0
+                        : 1.0
+
+                    Behavior on opacity {
+                        NumberAnimation {
+                            duration: Theme.iconSwitchDuration
+                            easing.type: Easing.OutSine
+                        }
+                    }
+                }
+
+                // Hover icon
+                IconImage {
+                    anchors.centerIn: parent
+
+                    implicitSize: Theme.powerButtonIconSize
+
+                    source: "file://" + Quickshell.shellPath("assets/powerIconHover.svg")
+
+                    opacity:
+                        mouseArea.containsMouse
+                        ? 1.0
+                        : 0.0
+
+                    Behavior on opacity {
+                        NumberAnimation {
+                            duration: Theme.iconSwitchDuration
+                            easing.type: Easing.OutSine
+                        }
+                    }
+                }
             }
+            
         }
 
         // Mouse interaction

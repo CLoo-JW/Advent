@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    shape-rendering="geometricPrecision">
+
+    <g
+        fill="none"
+
+        stroke="#FF85FF"
+        stroke-width="1.7"
+
+        stroke-linecap="round"
+        stroke-linejoin="round">
+
+        <!-- Top of bell -->
+        <line
+            x1="12"
+            y1="2"
+            x2="12"
+            y2="4"
+        />
+
+        <!-- Bell body -->
+        <path
+            d="
+                M5 17
+                C6.3 15.2 7 13.1 7 11
+                V8
+                C7 5.6 9.2 4 12 4
+                C14.8 4 17 5.6 17 8
+                V11
+                C17 13.1 17.7 15.2 19 17
+                C17.2 17.35 14.7 17.5 12 17.5
+                C9.3 17.5 6.8 17.35 5 17
+                Z
+            "
+        />
+
+        <!-- Bottom / clapper -->
+        <path
+            d="
+                M9.5 19.5
+                C9.5 20.9 10.6 22 12 22
+                C13.4 22 14.5 20.9 14.5 19.5
+            "
+        />
+
+    </g>
+
+</svg>

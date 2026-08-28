@@ -10,7 +10,7 @@ Singleton {
     // Temp
     readonly property color background: "#564F83"
     readonly property color surface: "#1a1a1a"
-    readonly property color surfaceVariant: "#151414"
+    readonly property color surfaceVariant: "#0f0e0e"
 
     readonly property color text: "#f8e9e2"
     // readonly property color textMuted: "#"

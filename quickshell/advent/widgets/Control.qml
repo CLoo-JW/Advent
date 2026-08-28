@@ -23,7 +23,7 @@ Rectangle {
         Colours.background.r,
         Colours.background.g,
         Colours.background.b,
-        0.60
+        Theme.outerContainerOpacity
     )
 
     RectangularShadow {
@@ -56,7 +56,7 @@ Rectangle {
             Colours.surface.r,
             Colours.surface.g,
             Colours.surface.b,
-            1
+            Theme.innerContainerOpacity
         )
 
         anchors.horizontalCenterOffset: -0.5
@@ -68,9 +68,16 @@ Rectangle {
                 rightMargin: 0
             }
 
-            spacing: 1
+            spacing: 0
 
-            Microphone {}
+            Notification {}
+
+            Wifi {}
+
+            Microphone {
+                visible: Audio.inputAvailable
+            }
+
             Volume {}
             
         }
