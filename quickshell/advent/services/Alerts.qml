@@ -16,7 +16,7 @@ Singleton {
     readonly property bool hasNotifications: count > 0
 
     // Temp
-    readonly property bool muteNotifications: false
+    property bool muteNotifications: false
 
     NotificationServer {
         id: server
@@ -27,5 +27,9 @@ Singleton {
         onNotification: notification => {
             notification.tracked = true;
         }
+    }
+
+    function toggleNotifications() {
+        muteNotifications = !muteNotifications
     }
 }

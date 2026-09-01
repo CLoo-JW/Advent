@@ -12,6 +12,8 @@ Singleton {
 
     readonly property var output: Pipewire.defaultAudioSink
 
+    readonly property double audioIncrement: 0.05
+
     readonly property bool outputAvailable:
         output !== null
         && output.ready
@@ -57,5 +59,53 @@ Singleton {
 
     PwObjectTracker {
         objects: [root.output, root.input]
+    }
+
+    function toggleOutputMute() {
+        if (!outputAvailable || outputZero) {
+            return;
+        }
+            
+        output.audio.muted = !output.audio.muted;
+    }
+
+    function setOutput(value) {
+        if (!outputAvailable) {
+            return;
+        }
+
+        output.audio.volume = Math.max(0, Math.min(1, value))
+    }
+
+    function increaseOutput() {
+        setOutput(outputVolume + audioIncrement)
+    }
+
+    function decreaseOutput() {
+        setOutput(outputVolume - audioIncrement)
+    }
+
+    function toggleInputMute() {
+        if (!inputAvailable || inputZero) {
+            return;
+        }
+            
+        input.audio.muted = !input.audio.muted;
+    }
+
+    function setInput(value) {
+        if (!inputAvailable) {
+            return;
+        }
+
+        input.audio.volume = Math.max(0, Math.min(1, value))
+    }
+
+    function increaseInput() {
+        setInput(inputVolume + audioIncrement)
+    }
+
+    function decreaseInput() {
+        setInput(inputVolume - audioIncrement)
     }
 }

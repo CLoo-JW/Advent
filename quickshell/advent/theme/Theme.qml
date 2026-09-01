@@ -54,7 +54,7 @@ Singleton {
     readonly property int clockSpacing: 12
     readonly property int timeSpacing: 8
     readonly property int clockTextWidth: clockFontMetrics.advanceWidth(Time.date) + clockTimeWidth + timeSpacing
-    readonly property int clockTimeWidth: clockFontMetrics.advanceWidth("00:00 PM")
+    readonly property int clockTimeWidth: clockFontMetrics.advanceWidth("00:00 AM")
     FontMetrics {
         id: clockFontMetrics
 
@@ -83,7 +83,7 @@ Singleton {
     readonly property int microphoneInnerWidth: 
         Audio.inputAvailable 
         ? 76
-        : 0
+        : 38
     readonly property int microphoneIconSize: 18
     readonly property int microphoneTextWidth: microphoneFontMetrics.advanceWidth("100%")
     FontMetrics {
@@ -141,13 +141,14 @@ Singleton {
     readonly property int trayItemSize: 20
 
     // Statistics
-    readonly property int statisticsInnerWidth: cpuInnerWidth + gpuInnerWidth + ramInnerWidth
+    readonly property int statisticsInnerWidth: cpuInnerWidth + gpuInnerWidth + ramInnerWidth + (statisticsSpacing * 3)
+    readonly property int statisticsSpacing: 0
 
     // CPU
-    readonly property int cpuInnerWidth: cpuIconSize + (cpuProgressWidth * 4) + (cpuProgressSize * 2) + cpuIconSpacing + (cpuProgressSpacing * 2) + 12
+    readonly property int cpuInnerWidth: cpuIconSize + (cpuProgressWidth * 4) + (cpuProgressSize * 2) + cpuIconSpacing + (cpuProgressSpacing * 2) + 14
     readonly property int cpuIconSize: 22
     readonly property int cpuProgressWidth: 3
-    readonly property int cpuProgressSize: 26
+    readonly property int cpuProgressSize: 24
     readonly property int cpuUsageMaxValue: 100
     readonly property int cpuTempMaxValue: 100
     readonly property int cpuProgressDuration: 300
@@ -155,10 +156,10 @@ Singleton {
     readonly property int cpuProgressSpacing: 8
 
     // GPU
-    readonly property int gpuInnerWidth: gpuIconSize + (gpuProgressWidth * 4) + (gpuProgressSize * 2) + gpuIconSpacing + (gpuProgressSpacing * 2) + 12
+    readonly property int gpuInnerWidth: gpuIconSize + (gpuProgressWidth * 4) + (gpuProgressSize * 2) + gpuIconSpacing + (gpuProgressSpacing * 2) + 14
     readonly property int gpuIconSize: 34
     readonly property int gpuProgressWidth: 3
-    readonly property int gpuProgressSize: 26
+    readonly property int gpuProgressSize: 24
     readonly property int gpuUsageMaxValue: 100
     readonly property int gpuTempMaxValue: 100
     readonly property int gpuProgressDuration: 300
@@ -169,10 +170,10 @@ Singleton {
     readonly property int ramInnerWidth: ramIconSize + (ramProgressWidth * 2) + ramProgressSize + ramIconSpacing + (ramProgressSpacing * 2) + ramTextWidth + 10
     readonly property int ramIconSize: 24
     readonly property int ramProgressWidth: 3
-    readonly property int ramProgressSize: 26
+    readonly property int ramProgressSize: 24
     readonly property int ramUsageMaxValue: 100
-    readonly property int ranProgressDuration: 300
-    readonly property int ramIconSpacing: 6
+    readonly property int ramProgressDuration: 300
+    readonly property int ramIconSpacing: 7
     readonly property int ramProgressSpacing: 8
     readonly property int ramTextWidth: ramFontMetrics.advanceWidth("99.9 GB")
     FontMetrics {

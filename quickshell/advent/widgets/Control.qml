@@ -72,9 +72,7 @@ Rectangle {
 
             Wifi {}
 
-            Microphone {
-                visible: Audio.inputAvailable
-            }
+            Microphone {}
 
             Volume {}
             

@@ -18,6 +18,7 @@ Singleton {
     readonly property color primary: "#FF85FF"
     readonly property color secondary: "#E74575"
     readonly property color tertiary: "#B598CE"
+    readonly property color extra: "#5F53F7"
 
     // readonly property color error: "#"
 }

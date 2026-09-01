@@ -133,7 +133,8 @@ Rectangle {
                     spacing: Theme.timeSpacing
 
                     Text {
-                        anchors.fill: parent
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
 
                         text: Time.date
 
@@ -170,21 +171,21 @@ Rectangle {
                         implicitHeight: Theme.clickIconSize
 
                         Text {
-                        Layout.preferredWidth: Theme.clockTimeWidth
+                            Layout.preferredWidth: Theme.clockTimeWidth
 
-                        anchors.fill: parent
+                            anchors.fill: parent
 
-                        text: Time.time
+                            text: Time.time
 
-                        color: Colours.text
+                            color: Colours.text
 
-                        font.family: Theme.fontFamily
-                        font.pixelSize: Theme.fontSizeNormal
-                        font.weight: Font.Medium
+                            font.family: Theme.fontFamily
+                            font.pixelSize: Theme.fontSizeNormal
+                            font.weight: Font.Medium
 
-                        verticalAlignment: Text.AlignVCenter
-                        horizontalAlignment: Text.AlignHCenter
-                    }
+                            verticalAlignment: Text.AlignVCenter
+                            horizontalAlignment: Text.AlignHCenter
+                        }
                     }
 
                     

@@ -104,9 +104,9 @@ Rectangle {
                     ? 0
                     : 25
     
-                property color progressStartColour: "#FF85FF"
-                property color progressMiddleColour: "#FF85FF"
-                property color progressEndColour: "#E74575"
+                property color progressStartColour: Colours.primary
+                property color progressMiddleColour: Colours.primary
+                property color progressEndColour: Colours.secondary
 
                 property color remainingColour: Colours.textMuted
 
@@ -290,9 +290,9 @@ Rectangle {
                     ? 0
                     : 25
 
-                property color progressStartColour: "#FF85FF"
-                property color progressMiddleColour: "#FF85FF"
-                property color progressEndColour: "#E74575"
+                property color progressStartColour: Colours.primary
+                property color progressMiddleColour: Colours.primary
+                property color progressEndColour: Colours.secondary
 
                 property color remainingColour: Colours.textMuted
 
@@ -446,38 +446,6 @@ Rectangle {
                 onRemainingColourChanged: temperature.requestPaint()
             }
         }
-
-        
-
-        // Text {
-        //     text: cpuUsage.value + "%"
-
-        //     elide: Text.ElideRight
-
-        //     color: Colours.text
-
-        //     font.family: Theme.fontFamily
-        //     font.pixelSize: Theme.fontSizeSmall
-        //     font.weight: Font.Medium
-
-        //     style: Text.Outline
-        //     styleColor: "#000000"
-
-        //     layer.enabled: true
-
-        //     layer.effect: MultiEffect {
-        //         shadowEnabled: true
-        //         shadowColor: "#000000"
-        //         shadowOpacity: 0.6
-        //         shadowBlur: 0.4
-
-        //         shadowHorizontalOffset: 1
-        //         shadowVerticalOffset: 1
-        //     }
-
-        //     verticalAlignment: Text.AlignVCenter
-        //     horizontalAlignment: Text.AlignHCenter
-        // }
     }
 
     // Mouse interaction

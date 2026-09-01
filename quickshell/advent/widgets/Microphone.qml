@@ -88,16 +88,9 @@ Rectangle {
             }
         }
 
-        // Rectangle {
-        //     width: 1.8
-        //     height: 11
-
-        //     radius: 50
-
-        //     color: Colours.tertiary
-        // }
-
         Text {
+            visible: Audio.inputAvailable
+
             Layout.preferredWidth: Theme.microphoneTextWidth
 
             text: Audio.inputPercent + "%"
@@ -123,5 +116,29 @@ Rectangle {
         anchors.fill: parent
 
         cursorShape: Qt.PointingHandCursor
+
+        acceptedButtons:
+            Qt.LeftButton | 
+            Qt.RightButton
+
+        onClicked: mouse => {
+            if (mouse.button === Qt.LeftButton) {
+                // Control center opens
+            }
+            else if (mouse.button === Qt.RightButton) {
+                Audio.toggleInputMute();
+            }
+        }
+
+        onWheel: wheel => {
+            if (wheel.angleDelta.y > 0) {
+                Audio.increaseInput();
+            }
+            else if (wheel.angleDelta.y < 0) {
+                Audio.decreaseInput();
+            }
+                
+            wheel.accepted = true;
+        }
     }
 }

@@ -66,7 +66,7 @@ Rectangle {
                 rightMargin: 0
             }
 
-            spacing: 0
+            spacing: Theme.statisticsSpacing
 
             CPU {}
             GPU {}

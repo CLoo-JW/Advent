@@ -1,12 +1,14 @@
-// Date edited: 27/08/2026
+// Date edited: 01/09/2026
 
 
 import Quickshell
+import Quickshell.Services.SystemTray
 import QtQuick
 import QtQuick.Layouts
 
 import qs.widgets
 import qs.theme
+import qs.services
 
 Scope {
     // Creates a copy on every monitor
@@ -67,6 +69,10 @@ Scope {
 
                             Statistics {}
 
+                            Player {
+                                visible: Media.available
+                            }
+
                             // stats and media
                         }
                     }
@@ -113,6 +119,10 @@ Scope {
 
                             Tray {
                                 barWindow: barWindow
+                                visible: 
+                                    SystemTray.items.values.length > 0
+                                    ? true
+                                    : false
                             }
 
                             Control {}

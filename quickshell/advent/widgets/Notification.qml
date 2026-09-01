@@ -127,5 +127,18 @@ Rectangle {
         anchors.fill: parent
 
         cursorShape: Qt.PointingHandCursor
+
+        acceptedButtons:
+            Qt.LeftButton | 
+            Qt.RightButton
+
+        onClicked: mouse => {
+            if (mouse.button === Qt.LeftButton) {
+                // Control center opens
+            }
+            else if (mouse.button === Qt.RightButton) {
+                Alerts.toggleNotifications();
+            }
+        }
     }
 }

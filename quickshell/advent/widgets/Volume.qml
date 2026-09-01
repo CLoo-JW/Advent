@@ -139,5 +139,29 @@ Rectangle {
         anchors.fill: parent
 
         cursorShape: Qt.PointingHandCursor
+
+        acceptedButtons:
+            Qt.LeftButton | 
+            Qt.RightButton
+
+        onClicked: mouse => {
+            if (mouse.button === Qt.LeftButton) {
+                // Control center opens
+            }
+            else if (mouse.button === Qt.RightButton) {
+                Audio.toggleOutputMute();
+            }
+        }
+
+        onWheel: wheel => {
+            if (wheel.angleDelta.y > 0) {
+                Audio.increaseOutput();
+            }
+            else if (wheel.angleDelta.y < 0) {
+                Audio.decreaseOutput();
+            }
+                
+            wheel.accepted = true;
+        }
     }
 }

@@ -35,7 +35,7 @@ Rectangle {
         anchors {
             horizontalCenter: parent.horizontalCenter
             verticalCenter: parent.verticalCenter
-            horizontalCenterOffset: 5
+            horizontalCenterOffset: 5.5
         }
 
         spacing: Theme.ramIconSpacing
@@ -103,9 +103,9 @@ Rectangle {
                     ? 0
                     : 25
 
-                property color progressStartColour: "#FF85FF"
-                property color progressMiddleColour: "#FF85FF"
-                property color progressEndColour: "#E74575"
+                property color progressStartColour: Colours.primary
+                property color progressMiddleColour: Colours.primary
+                property color progressEndColour: Colours.secondary
 
                 property color remainingColour: Colours.textMuted
 
