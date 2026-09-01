@@ -1,10 +1,11 @@
-// Date edited: 29/08/2026
+// Date edited: 01/09/2026
 
 
 pragma Singleton
 
 import QtQuick
 import Quickshell
+import Quickshell.Services.SystemTray
 
 import qs.services
 
@@ -12,8 +13,8 @@ Singleton {
 
     // Font
     readonly property string fontFamily: "Inter"
-    readonly property int fontSizeSmall: 11
-    readonly property int fontSizeNormal: 13
+    readonly property int fontSizeSmall: 12
+    readonly property int fontSizeNormal: 14
     readonly property int fontSizeLarge: 18
 
     // Bar
@@ -23,7 +24,7 @@ Singleton {
 
     // Container
     readonly property int backgroundContainerHeight: 8
-    readonly property int backgroundContainerWidth: 9
+    readonly property int backgroundContainerWidth: 10
     readonly property int containerRadius: 50
     readonly property int innerHeight: 30
     readonly property double innerContainerOpacity: 0.85
@@ -32,11 +33,11 @@ Singleton {
     readonly property int iconSwitchDuration: 120
     
     // Workspaces
-    readonly property int workspaceSpacing: 9
+    readonly property int workspaceSpacing: 8
     readonly property int workspaceWidth: 28
     readonly property int workspaceHeight: 28
     readonly property int workspaceRadius: 50
-    readonly property int workspaceActiveIconSize: 23
+    readonly property int workspaceActiveIconSize: 24
     readonly property int workspaceInactiveIconSize: 18
     readonly property double workspaceUnoccupiedOpacity: 0.2
     readonly property int workspaceInnerWidth: 200
@@ -48,10 +49,12 @@ Singleton {
     readonly property int buttonRadius: 50
 
     // Clock
-    readonly property int clockInnerWidth: clickIconSize + (clockSpacing * 2) + clockTextWidth + 24
-    readonly property int clickIconSize: 21
-    readonly property int clockSpacing: 6
-    readonly property int clockTextWidth: clockFontMetrics.advanceWidth(Time.time)
+    readonly property int clockInnerWidth: clickIconSize + clockSpacing + clockTextWidth + 26
+    readonly property int clickIconSize: 22
+    readonly property int clockSpacing: 12
+    readonly property int timeSpacing: 8
+    readonly property int clockTextWidth: clockFontMetrics.advanceWidth(Time.date) + clockTimeWidth + timeSpacing
+    readonly property int clockTimeWidth: clockFontMetrics.advanceWidth("00:00 PM")
     FontMetrics {
         id: clockFontMetrics
 
@@ -64,8 +67,9 @@ Singleton {
     readonly property int controlInnerWidth: volumeInnerWidth + microphoneInnerWidth + networkInnerWidth + notificationInnerWidth
 
     // Volume
-    readonly property int volumeInnerWidth: 75
+    readonly property int volumeInnerWidth: 76
     readonly property int volumeIconSize: 18
+    readonly property int volumeSpacing: 5
     readonly property int volumeTextWidth: volumeFontMetrics.advanceWidth("100%")
     FontMetrics {
         id: volumeFontMetrics
@@ -78,7 +82,7 @@ Singleton {
     // Microphone
     readonly property int microphoneInnerWidth: 
         Audio.inputAvailable 
-        ? 75
+        ? 76
         : 0
     readonly property int microphoneIconSize: 18
     readonly property int microphoneTextWidth: microphoneFontMetrics.advanceWidth("100%")
@@ -91,9 +95,13 @@ Singleton {
     }
 
     // Network
-    readonly property int networkInnerWidth: 75
+    readonly property int networkInnerWidth: networkTextWidth + networkIconSize + networkSpacing + 20
     readonly property int networkIconSize: 18
-    readonly property int networkTextWidth: microphoneFontMetrics.advanceWidth("00000")
+    readonly property int networkSpacing: 2
+    readonly property int networkTextWidth: 
+        (wifiFontMetrics.advanceWidth(Network.networkName) + 5) > (wifiFontMetrics.advanceWidth("Disconnected") + 5)
+        ? (wifiFontMetrics.advanceWidth("Disconnected") + 5)
+        : (wifiFontMetrics.advanceWidth(Network.networkName) + 5)
     FontMetrics {
         id: wifiFontMetrics
 
@@ -106,9 +114,9 @@ Singleton {
     readonly property int notificationInnerWidth: 
         Alerts.hasNotifications && !Alerts.muteNotifications
         ? Alerts.count > 9
-            ? 57
+            ? 58
             : 50
-        : 43
+        : 42
     readonly property int notificationIconSize: 20
     readonly property int notificationSpacing: 2
     readonly property int notificationTextWidth: 
@@ -123,5 +131,55 @@ Singleton {
         font.family: Theme.fontFamily
         font.pixelSize: Theme.fontSizeNormal
         font.weight: Font.Bold
+    }
+
+    // Tray
+    readonly property int trayInnerWidth: (SystemTray.items.values.length * trayItemWidth)
+    readonly property int traySpacing: 0
+    readonly property int trayGlowDuration: 120
+    readonly property int trayItemWidth: 44
+    readonly property int trayItemSize: 20
+
+    // Statistics
+    readonly property int statisticsInnerWidth: cpuInnerWidth + gpuInnerWidth + ramInnerWidth
+
+    // CPU
+    readonly property int cpuInnerWidth: cpuIconSize + (cpuProgressWidth * 4) + (cpuProgressSize * 2) + cpuIconSpacing + (cpuProgressSpacing * 2) + 12
+    readonly property int cpuIconSize: 22
+    readonly property int cpuProgressWidth: 3
+    readonly property int cpuProgressSize: 26
+    readonly property int cpuUsageMaxValue: 100
+    readonly property int cpuTempMaxValue: 100
+    readonly property int cpuProgressDuration: 300
+    readonly property int cpuIconSpacing: 6
+    readonly property int cpuProgressSpacing: 8
+
+    // GPU
+    readonly property int gpuInnerWidth: gpuIconSize + (gpuProgressWidth * 4) + (gpuProgressSize * 2) + gpuIconSpacing + (gpuProgressSpacing * 2) + 12
+    readonly property int gpuIconSize: 34
+    readonly property int gpuProgressWidth: 3
+    readonly property int gpuProgressSize: 26
+    readonly property int gpuUsageMaxValue: 100
+    readonly property int gpuTempMaxValue: 100
+    readonly property int gpuProgressDuration: 300
+    readonly property int gpuIconSpacing: 4
+    readonly property int gpuProgressSpacing: 8
+
+    // RAM
+    readonly property int ramInnerWidth: ramIconSize + (ramProgressWidth * 2) + ramProgressSize + ramIconSpacing + (ramProgressSpacing * 2) + ramTextWidth + 10
+    readonly property int ramIconSize: 24
+    readonly property int ramProgressWidth: 3
+    readonly property int ramProgressSize: 26
+    readonly property int ramUsageMaxValue: 100
+    readonly property int ranProgressDuration: 300
+    readonly property int ramIconSpacing: 6
+    readonly property int ramProgressSpacing: 8
+    readonly property int ramTextWidth: ramFontMetrics.advanceWidth("99.9 GB")
+    FontMetrics {
+        id: ramFontMetrics
+
+        font.family: Theme.fontFamily
+        font.pixelSize: Theme.fontSizeNormal
+        font.weight: Font.Medium
     }
 }

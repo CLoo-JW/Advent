@@ -20,7 +20,7 @@
             />
 
             <feFlood
-                flood-color="#FF85FF"
+                flood-color="#E74575"
                 flood-opacity="0.8"
                 result="glowColor"
             />
@@ -41,8 +41,8 @@
 
     <g
         fill="none"
-        stroke="#FF85FF"
-        stroke-width="1.9"
+        stroke="#E74575"
+        stroke-width="2"
         stroke-linecap="round"
         stroke-linejoin="round"
         filter="url(#glow)">

@@ -69,8 +69,6 @@ Rectangle {
             }
         }
 
-        anchors.horizontalCenterOffset: -0.5
-
         RowLayout {
             anchors {
                 horizontalCenter: parent.horizontalCenter
@@ -121,54 +119,78 @@ Rectangle {
                     }
                 }
             }
-            
-
-            Item {
-                implicitWidth: separator.width
-                implicitHeight: separator.height
-
-                Rectangle {
-                    id: separator
-
-                    width: 1.8
-                    height: 14
-
-                    radius: 50
-
-                    color: Colours.tertiary
-                }
-            }
 
             Item {
                 implicitWidth: Theme.clockTextWidth
                 implicitHeight: Theme.clickIconSize
 
-                // Layout.leftMargin: 6
+                RowLayout {
+                    anchors {
+                        horizontalCenter: parent.horizontalCenter
+                        verticalCenter: parent.verticalCenter
+                    }
 
-                Text {
-                    anchors.fill: parent
+                    spacing: Theme.timeSpacing
 
-                    text: Time.time
+                    Text {
+                        anchors.fill: parent
 
-                    color: Colours.text
+                        text: Time.date
 
-                    font.family: Theme.fontFamily
-                    font.pixelSize: Theme.fontSizeNormal
-                    font.weight: Font.Medium
+                        color: Colours.text
 
-                    verticalAlignment: Text.AlignVCenter
-                    horizontalAlignment: Text.AlignHCenter
+                        font.family: Theme.fontFamily
+                        font.pixelSize: Theme.fontSizeNormal
+                        font.weight: Font.Medium
+
+                        verticalAlignment: Text.AlignVCenter
+                        horizontalAlignment: Text.AlignLeft
+                    }
+
+                    Item {
+                        implicitWidth: separator.width
+                        implicitHeight: separator.height
+
+                        Layout.rightMargin: -Theme.timeSpacing
+
+                        Rectangle {
+                            id: separator
+
+                            width: 1.8
+                            height: 14
+
+                            radius: 50
+
+                            color: Colours.tertiary
+                        }
+                    }
+
+                    Item {
+                        implicitWidth: Theme.clockTimeWidth
+                        implicitHeight: Theme.clickIconSize
+
+                        Text {
+                        Layout.preferredWidth: Theme.clockTimeWidth
+
+                        anchors.fill: parent
+
+                        text: Time.time
+
+                        color: Colours.text
+
+                        font.family: Theme.fontFamily
+                        font.pixelSize: Theme.fontSizeNormal
+                        font.weight: Font.Medium
+
+                        verticalAlignment: Text.AlignVCenter
+                        horizontalAlignment: Text.AlignHCenter
+                    }
+                    }
+
+                    
                 }
             }
             
-        }
-
-        FontMetrics {
-            id: clockFontMetrics
-
-            font.family: Theme.fontFamily
-            font.pixelSize: Theme.fontSizeNormal
-            font.weight: Font.Medium
         }
 
         // Mouse interaction

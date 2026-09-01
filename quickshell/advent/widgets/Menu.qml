@@ -68,8 +68,6 @@ Rectangle {
             }
         }
 
-        anchors.horizontalCenterOffset: -0.5
-
         Rectangle {
             anchors.centerIn: parent
 

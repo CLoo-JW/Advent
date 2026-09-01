@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 24 24"
+    shape-rendering="geometricPrecision">
+
+    <style>
+        .icon {
+            fill: none;
+
+            stroke: #FF85FF;      /* COLOUR */
+            stroke-width: 1.6;    /* LINE WIDTH */
+
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+    </style>
+
+    <!-- Outer body -->
+    <path
+        class="icon"
+        d="
+            M21.55 11.05
+            A1 1 0 0 0 22.5 12
+
+            V18.68
+            H1.5
+            V12
+
+            A1 1 0 0 0 1.5 10.09
+
+            V5.32
+            H22.5
+            V10.09
+
+            A1 1 0 0 0 21.55 11.05
+            Z
+        "
+    />
+
+    <!-- Centre slot -->
+    <rect
+        class="icon"
+        x="6.27"
+        y="9.14"
+        width="11.46"
+        height="3.82"
+    />
+
+    <!-- Bottom lines -->
+    <line
+        class="icon"
+        x1="4.36"
+        y1="15.82"
+        x2="4.36"
+        y2="18.68"
+    />
+
+    <line
+        class="icon"
+        x1="8.18"
+        y1="15.82"
+        x2="8.18"
+        y2="18.68"
+    />
+
+    <line
+        class="icon"
+        x1="12"
+        y1="15.82"
+        x2="12"
+        y2="18.68"
+    />
+
+    <line
+        class="icon"
+        x1="15.82"
+        y1="15.82"
+        x2="15.82"
+        y2="18.68"
+    />
+
+    <line
+        class="icon"
+        x1="19.64"
+        y1="15.82"
+        x2="19.64"
+        y2="18.68"
+    />
+
+</svg>

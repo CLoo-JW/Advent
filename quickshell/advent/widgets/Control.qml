@@ -14,8 +14,8 @@ import qs.services
 Rectangle {
     id: root
 
-    implicitHeight: innerWorkspaceBox.implicitHeight + Theme.backgroundContainerHeight
-    implicitWidth: innerWorkspaceBox.implicitWidth + Theme.backgroundContainerWidth
+    implicitHeight: innerControlBox.implicitHeight + Theme.backgroundContainerHeight
+    implicitWidth: innerControlBox.implicitWidth + Theme.backgroundContainerWidth
 
     radius: Theme.containerRadius
 
@@ -27,9 +27,9 @@ Rectangle {
     )
 
     RectangularShadow {
-        anchors.fill: innerWorkspaceBox
+        anchors.fill: innerControlBox
 
-        radius: innerWorkspaceBox.radius
+        radius: innerControlBox.radius
 
         blur: 4
         spread: 0
@@ -43,7 +43,7 @@ Rectangle {
     }
 
     Rectangle {
-        id: innerWorkspaceBox
+        id: innerControlBox
 
         anchors.centerIn: parent
 
@@ -58,8 +58,6 @@ Rectangle {
             Colours.surface.b,
             Theme.innerContainerOpacity
         )
-
-        anchors.horizontalCenterOffset: -0.5
 
         RowLayout {
             anchors {

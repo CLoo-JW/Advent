@@ -13,7 +13,7 @@ Singleton {
     readonly property color surfaceVariant: "#0f0e0e"
 
     readonly property color text: "#f8e9e2"
-    // readonly property color textMuted: "#"
+    readonly property color textMuted: "#4A4A4A"
 
     readonly property color primary: "#FF85FF"
     readonly property color secondary: "#E74575"

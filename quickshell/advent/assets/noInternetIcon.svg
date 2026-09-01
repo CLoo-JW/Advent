@@ -4,6 +4,7 @@
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 512 512">
 
+    <!-- Main disconnected icon -->
     <path
         fill="#E74575"
         fill-rule="evenodd"
@@ -79,12 +80,6 @@
         L114.50,302.00
         Z
 
-        M89.50,65.50
-        L65.50,89.75
-        L422.25,446.25
-        L446.25,422.00
-        Z
-
         M240.50,96.00
         L216.25,120.25
         L391.50,295.50
@@ -143,6 +138,19 @@
         L281.75,134.50
         Z
         "
+    />
+
+    <!-- Rounded slash -->
+    <line
+        x1="89.5"
+        y1="89.5"
+        x2="422.5"
+        y2="422.5"
+
+        stroke="#E74575"
+        stroke-width="34"
+
+        stroke-linecap="round"
     />
 
 </svg>

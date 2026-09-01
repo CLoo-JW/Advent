@@ -31,15 +31,13 @@ Rectangle {
         }
     }
 
-    anchors.horizontalCenterOffset: -0.5
-
     RowLayout {
         anchors {
             horizontalCenter: parent.horizontalCenter
             verticalCenter: parent.verticalCenter
         }
 
-        spacing: 3
+        spacing: 5
 
         Item {
             implicitWidth: Theme.microphoneIconSize
@@ -90,14 +88,14 @@ Rectangle {
             }
         }
 
-        Rectangle {
-            width: 1.8
-            height: 11
+        // Rectangle {
+        //     width: 1.8
+        //     height: 11
 
-            radius: 50
+        //     radius: 50
 
-            color: Colours.tertiary
-        }
+        //     color: Colours.tertiary
+        // }
 
         Text {
             Layout.preferredWidth: Theme.microphoneTextWidth

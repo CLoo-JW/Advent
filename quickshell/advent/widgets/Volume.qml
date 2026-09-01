@@ -31,15 +31,13 @@ Rectangle {
         }
     }
 
-    anchors.horizontalCenterOffset: -0.5
-
     RowLayout {
         anchors {
             horizontalCenter: parent.horizontalCenter
             verticalCenter: parent.verticalCenter
         }
 
-        spacing: 3
+        spacing: Theme.volumeSpacing
 
         Item {
             implicitWidth: Theme.volumeIconSize
@@ -106,17 +104,18 @@ Rectangle {
             }
         }
 
-        Rectangle {
-            width: 1.8
-            height: 11
+        // Rectangle {
+        //     width: 1.8
+        //     height: 11
 
-            radius: 50
+        //     radius: 50
 
-            color: Colours.tertiary
-        }
+        //     color: Colours.tertiary
+        // }
 
         Text {
             Layout.preferredWidth: Theme.volumeTextWidth
+
             text: Audio.outputPercent + "%"
 
             color: Colours.text

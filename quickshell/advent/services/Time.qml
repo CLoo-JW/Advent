@@ -7,7 +7,8 @@ import Quickshell
 import QtQuick
 
 Singleton {
-    readonly property string time: Qt.formatDateTime(clock.date, "dddd, d MMMM   h:mm AP")
+    readonly property string date: Qt.formatDateTime(clock.date, "dddd, d MMMM")
+    readonly property string time: Qt.formatDateTime(clock.date, "h:mm AP")
     
     // Gets current time every minute
     SystemClock {

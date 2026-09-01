@@ -27,7 +27,6 @@ Rectangle {
         Colours.background.b,
         Theme.outerContainerOpacity
     )
-
     RectangularShadow {
         anchors.fill: innerWorkspaceBox
 
@@ -61,8 +60,6 @@ Rectangle {
             Colours.surface.b,
             Theme.innerContainerOpacity
         )
-
-        anchors.horizontalCenterOffset: -0.5
 
         RowLayout {
             id: workspaceRow

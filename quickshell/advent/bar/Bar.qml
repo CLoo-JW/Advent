@@ -65,6 +65,8 @@ Scope {
 
                             Menu {}
 
+                            Statistics {}
+
                             // stats and media
                         }
                     }
@@ -108,6 +110,10 @@ Scope {
                             }
 
                             spacing: Theme.widgetSpacing
+
+                            Tray {
+                                barWindow: barWindow
+                            }
 
                             Control {}
 

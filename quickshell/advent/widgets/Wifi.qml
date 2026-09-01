@@ -31,15 +31,14 @@ Rectangle {
         }
     }
 
-    anchors.horizontalCenterOffset: -0.5
-
     RowLayout {
         anchors {
             horizontalCenter: parent.horizontalCenter
             verticalCenter: parent.verticalCenter
+            horizontalCenterOffset: 1
         }
 
-        spacing: 2
+        spacing: Theme.networkSpacing
 
         Item {
             implicitWidth: Theme.networkIconSize
