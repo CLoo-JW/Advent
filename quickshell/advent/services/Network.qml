@@ -4,6 +4,7 @@
 pragma Singleton
 
 import QtQuick
+
 import Quickshell
 import Quickshell.Networking
 import Quickshell.Io
@@ -39,7 +40,6 @@ Singleton {
         ethernetDevice && ethernetDevice.hasLink
         ? ethernetDevice.network
         : null
-
 
     // Which connection is currently being used
     readonly property string connectionType:
@@ -148,6 +148,7 @@ Singleton {
         }
     }
 
+
     function formatSpeed(bytesPerSecond) {
         if (bytesPerSecond >= 1000000) {
             return (bytesPerSecond / 1000000).toFixed(0) + " MB/s";
@@ -161,7 +162,6 @@ Singleton {
     }
 
     readonly property string downloadSpeedText: formatSpeed(downloadSpeed)
-
     readonly property string uploadSpeedText: formatSpeed(uploadSpeed)
 
     // Internet connectivity reported by NetworkManager
@@ -198,7 +198,7 @@ Singleton {
         onTriggered: {
             if (!internetCheck.running) {
                 internetCheck.running = true;
-            }   
+            }
         }
     }
 }

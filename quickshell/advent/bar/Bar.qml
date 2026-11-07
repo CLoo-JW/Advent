@@ -1,4 +1,4 @@
-// Date edited: 01/09/2026
+// Date edited: 03/09/2026
 
 
 import Quickshell
@@ -9,6 +9,7 @@ import QtQuick.Layouts
 import qs.widgets
 import qs.theme
 import qs.services
+import qs.controlCenter
 
 Scope {
     // Creates a copy on every monitor
@@ -23,6 +24,10 @@ Scope {
 
             // Assigns the panel to the specific screen
             screen: modelData
+
+            ControlCenter {
+                id: controlCenter
+            }
 
             anchors {
                 top: true
@@ -125,7 +130,18 @@ Scope {
                                     : false
                             }
 
-                            Control {}
+                            Control {
+                                id: controlWidget
+
+                                controlCenterOpen: controlCenter.opened
+
+                                onControlCenterRequested: page => {
+                                    controlCenter.togglePage(
+                                        page,
+                                        controlWidget
+                                    );
+                                }
+                            }
 
                             Clock {}
 

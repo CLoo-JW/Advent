@@ -1,12 +1,13 @@
-// Date edited: 28/08/2026
+// Date edited: 03/09/2026
 
 
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Effects
+
 import Quickshell
 import Quickshell.Widgets
 import Quickshell.Hyprland
-import QtQuick.Effects
 
 import qs.theme
 import qs.services
@@ -14,15 +15,16 @@ import qs.services
 Rectangle {
     id: root
 
+    signal controlCenterRequested(string page)
+
     implicitHeight: Theme.innerHeight
     implicitWidth: Theme.volumeInnerWidth
 
     radius: Theme.containerRadius
 
-    color:
-        mouseArea.containsMouse
-        ? Colours.surfaceVariant
-        : "transparent"
+    color: mouseArea.containsMouse
+            ? Colours.surfaceVariant
+            : "transparent"
 
     Behavior on color {
         ColorAnimation {
@@ -47,23 +49,21 @@ Rectangle {
             IconImage {
                 implicitSize: Theme.volumeIconSize
 
-                source: 
-                    Audio.outputMuted
-                    ? Audio.outputHigh
-                        ? "file://" + Quickshell.shellPath("assets/volumeHighMutedIcon.svg")
-                        : Audio.outputZero
-                            ? "file://" + Quickshell.shellPath("assets/volumeZeroIcon.svg")
-                            : "file://" + Quickshell.shellPath("assets/volumeLowMutedIcon.svg")
-                    : Audio.outputHigh
-                        ? "file://" + Quickshell.shellPath("assets/volumeHighIcon.svg")
-                        : Audio.outputZero
-                            ? "file://" + Quickshell.shellPath("assets/volumeZeroIcon.svg")
-                            : "file://" + Quickshell.shellPath("assets/volumeLowIcon.svg")
+                source: Audio.outputMuted
+                         ? Audio.outputHigh
+                            ? "file://" + Quickshell.shellPath("assets/volumeHighMutedIcon.svg")
+                            : Audio.outputZero
+                                ? "file://" + Quickshell.shellPath("assets/volumeZeroIcon.svg")
+                                : "file://" + Quickshell.shellPath("assets/volumeLowMutedIcon.svg")
+                         : Audio.outputHigh
+                            ? "file://" + Quickshell.shellPath("assets/volumeHighIcon.svg")
+                            : Audio.outputZero
+                                ? "file://" + Quickshell.shellPath("assets/volumeZeroIcon.svg")
+                                : "file://" + Quickshell.shellPath("assets/volumeLowIcon.svg")
 
-                opacity:
-                    mouseArea.containsMouse
-                    ? 0.0
-                    : 1.0
+                opacity: mouseArea.containsMouse
+                          ? 0.0
+                          : 1.0
 
                 Behavior on opacity {
                     NumberAnimation {
@@ -77,23 +77,21 @@ Rectangle {
             IconImage {
                 implicitSize: Theme.volumeIconSize
 
-                source: 
-                    Audio.outputMuted
-                    ? Audio.outputHigh
-                        ? "file://" + Quickshell.shellPath("assets/volumeHighMutedIconHover.svg")
-                        : Audio.outputZero
-                            ? "file://" + Quickshell.shellPath("assets/volumeZeroIconHover.svg")
-                            : "file://" + Quickshell.shellPath("assets/volumeLowMutedIconHover.svg")
-                    : Audio.outputHigh
-                        ? "file://" + Quickshell.shellPath("assets/volumeHighIconHover.svg")
-                        : Audio.outputZero
-                            ? "file://" + Quickshell.shellPath("assets/volumeZeroIconHover.svg")
-                            : "file://" + Quickshell.shellPath("assets/volumeLowIconHover.svg")
+                source: Audio.outputMuted
+                         ? Audio.outputHigh
+                            ? "file://" + Quickshell.shellPath("assets/volumeHighMutedIconHover.svg")
+                            : Audio.outputZero
+                                ? "file://" + Quickshell.shellPath("assets/volumeZeroIconHover.svg")
+                                : "file://" + Quickshell.shellPath("assets/volumeLowMutedIconHover.svg")
+                         : Audio.outputHigh
+                            ? "file://" + Quickshell.shellPath("assets/volumeHighIconHover.svg")
+                            : Audio.outputZero
+                                ? "file://" + Quickshell.shellPath("assets/volumeZeroIconHover.svg")
+                                : "file://" + Quickshell.shellPath("assets/volumeLowIconHover.svg")
 
-                opacity:
-                    mouseArea.containsMouse
-                    ? 1.0
-                    : 0.0
+                opacity: mouseArea.containsMouse
+                          ? 1.0
+                          : 0.0
 
                 Behavior on opacity {
                     NumberAnimation {
@@ -103,15 +101,6 @@ Rectangle {
                 }
             }
         }
-
-        // Rectangle {
-        //     width: 1.8
-        //     height: 11
-
-        //     radius: 50
-
-        //     color: Colours.tertiary
-        // }
 
         Text {
             Layout.preferredWidth: Theme.volumeTextWidth
@@ -140,13 +129,11 @@ Rectangle {
 
         cursorShape: Qt.PointingHandCursor
 
-        acceptedButtons:
-            Qt.LeftButton | 
-            Qt.RightButton
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
 
         onClicked: mouse => {
             if (mouse.button === Qt.LeftButton) {
-                // Control center opens
+                root.controlCenterRequested("volume");
             }
             else if (mouse.button === Qt.RightButton) {
                 Audio.toggleOutputMute();

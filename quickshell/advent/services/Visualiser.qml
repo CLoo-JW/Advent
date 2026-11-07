@@ -1,20 +1,16 @@
 // Date edited: 02/09/2026
-// Needs to be reviewed
 
 pragma Singleton
 
 import QtQuick
+
 import Quickshell
 import Quickshell.Io
 
 Singleton {
     id: root
 
-
-    // ---------------------------------------------------------
     // VISUALISER DATA
-    // ---------------------------------------------------------
-
     readonly property int barCount: 9
 
     property var values: [
@@ -23,11 +19,8 @@ Singleton {
         0, 0, 0
     ]
 
-
     // Run CAVA only while the selected media is playing.
-    readonly property bool active:
-        Media.available
-        && Media.playing
+    readonly property bool active: Media.available && Media.playing
 
 
     function clear() {
@@ -38,16 +31,11 @@ Singleton {
         ];
     }
 
-
-    // ---------------------------------------------------------
     // CAVA
-    // ---------------------------------------------------------
-
     Process {
         id: cavaProcess
 
-        running:
-            root.active
+        running: root.active
 
         command: [
             "cava",
@@ -55,64 +43,40 @@ Singleton {
             "/home/chris/.config/cava/advent.conf"
         ]
 
-
         stdout: SplitParser {
             splitMarker: "\n"
 
             onRead: data => {
-                const text =
-                    data.trim();
+                const text = data.trim();
 
-                if (text === "")
-                    return;
-
-
-                const parts =
-                    text.split(";");
-
-                if (
-                    parts.length
-                    < root.barCount
-                ) {
+                if (text === "") {
                     return;
                 }
 
+                const parts = text.split(";");
+
+                if (parts.length < root.barCount) {
+                    return;
+                }
 
                 const newValues = [];
 
+                for (let i = 0; i < root.barCount; i++) {
+                    const raw = Number(parts[i]);
 
-                for (
-                    let i = 0;
-                    i < root.barCount;
-                    i++
-                ) {
-                    const raw =
-                        Number(parts[i]);
+                    const normalized = Math.max(0, Math.min( 1, raw / 1000));
 
-                    const normalized =
-                        Math.max(
-                            0,
-                            Math.min(
-                                1,
-                                raw / 1000
-                            )
-                        );
-
-                    newValues.push(
-                        normalized
-                    );
+                    newValues.push(normalized);
                 }
 
-
-                root.values =
-                    newValues;
+                root.values = newValues;
             }
         }
     }
 
-
     onActiveChanged: {
-        if (!active)
+        if (!active) {
             clear();
+        }
     }
 }

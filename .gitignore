@@ -16,3 +16,7 @@
 !/quickshell/
 !/quickshell/advent/
 !/quickshell/advent/**
+
+# Cava
+!/cava/
+!/cava/advent.conf

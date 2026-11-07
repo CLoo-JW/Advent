@@ -3,10 +3,11 @@
 
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Effects
+
 import Quickshell
 import Quickshell.Widgets
 import Quickshell.Hyprland
-import QtQuick.Effects
 import Quickshell.Services.SystemTray
 
 import qs.theme
@@ -85,15 +86,18 @@ Rectangle {
                     readonly property color glowColor: {
                         const name = trayItem.title.toLowerCase();
 
-                        if (name.includes("spotify"))
+                        if (name.includes("spotify")) {
                             return "#1ED760";
-
-                        if (name.includes("discord"))
-                            return "#5865F2";
-
-                        if (name.includes("steam"))
+                        }
+                            
+                        // if (name.includes("discord")) {
+                        //     return "#5865F2";
+                        // }
+                            
+                        if (name.includes("steam")) {
                             return "#f2f5f7";
-
+                        }
+                            
                         return Colours.tertiary;
                     }
 
@@ -102,10 +106,9 @@ Rectangle {
                     implicitWidth: Theme.trayItemWidth
                     radius: Theme.buttonRadius
 
-                    color:
-                        mouseArea.containsMouse
-                        ? Colours.surfaceVariant
-                        : "transparent"
+                    color: mouseArea.containsMouse
+                            ? Colours.surfaceVariant
+                            : "transparent"
 
                     // Image for tray item
                     IconImage {
@@ -122,20 +125,17 @@ Rectangle {
 
                             shadowColor: glowColor
 
-                            shadowOpacity:
-                                mouseArea.containsMouse
-                                ? 0.5
-                                : 0.0
+                            shadowOpacity: mouseArea.containsMouse
+                                            ? 0.5
+                                            : 0.0
 
-                            shadowBlur:
-                                mouseArea.containsMouse
-                                ? 0.5
-                                : 0.0
+                            shadowBlur: mouseArea.containsMouse
+                                         ? 0.5
+                                         : 0.0
 
-                            shadowScale:
-                                mouseArea.containsMouse
-                                ? 1.2
-                                : 1.0
+                            shadowScale: mouseArea.containsMouse
+                                          ? 1.2
+                                          : 1.0
 
                             shadowHorizontalOffset: 0
                             shadowVerticalOffset: 0
@@ -171,10 +171,9 @@ Rectangle {
 
                         hoverEnabled: true
 
-                        acceptedButtons:
-                            Qt.LeftButton |
-                            Qt.RightButton |
-                            Qt.MiddleButton
+                        acceptedButtons: Qt.LeftButton |
+                                         Qt.RightButton |
+                                         Qt.MiddleButton
                         
                         cursorShape: Qt.PointingHandCursor
 
@@ -197,6 +196,7 @@ Rectangle {
                         }
                     }
 
+
                     // Adds the tray menu to bar
                     function openMenu() {
                         if (!trayItem.hasMenu) {
@@ -207,6 +207,7 @@ Rectangle {
 
                         trayItem.display(root.barWindow, rect.x, rect.y + rect.height);
                     }
+                    
 
                     Behavior on color {
                         ColorAnimation {

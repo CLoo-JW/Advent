@@ -3,10 +3,11 @@
 
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Effects
+
 import Quickshell
 import Quickshell.Widgets
 import Quickshell.Hyprland
-import QtQuick.Effects
 
 import qs.theme
 
@@ -51,15 +52,14 @@ Rectangle {
 
         radius: Theme.containerRadius
 
-        color: 
-            mouseArea.containsMouse
-            ? Colours.surfaceVariant
-            : Qt.rgba(
-                Colours.surface.r,
-                Colours.surface.g,
-                Colours.surface.b,
-                Theme.innerContainerOpacity
-            )
+        color: mouseArea.containsMouse
+                ? Colours.surfaceVariant
+                : Qt.rgba(
+                    Colours.surface.r,
+                    Colours.surface.g,
+                    Colours.surface.b,
+                    Theme.innerContainerOpacity
+                )
 
         Behavior on color {
             ColorAnimation {
@@ -92,10 +92,9 @@ Rectangle {
 
                     source: "file://" + Quickshell.shellPath("assets/powerIcon.svg")
 
-                    opacity:
-                        mouseArea.containsMouse
-                        ? 0.0
-                        : 1.0
+                    opacity: mouseArea.containsMouse
+                              ? 0.0
+                              : 1.0
 
                     Behavior on opacity {
                         NumberAnimation {
@@ -113,10 +112,9 @@ Rectangle {
 
                     source: "file://" + Quickshell.shellPath("assets/powerIconHover.svg")
 
-                    opacity:
-                        mouseArea.containsMouse
-                        ? 1.0
-                        : 0.0
+                    opacity: mouseArea.containsMouse
+                              ? 1.0
+                              : 0.0
 
                     Behavior on opacity {
                         NumberAnimation {

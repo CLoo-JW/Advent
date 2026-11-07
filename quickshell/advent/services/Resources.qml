@@ -4,6 +4,7 @@
 pragma Singleton
 
 import QtQuick
+
 import Quickshell
 import Quickshell.Io
 
@@ -234,10 +235,12 @@ Singleton {
         }
     }
 
+
     // For RAM usage display
     function formatBytes(bytes) {
         return (bytes / 1073741824).toFixed(1) + " GB";
     }
+
 
     // For finding CPU temperature
     function findCpuTemperature(data) {

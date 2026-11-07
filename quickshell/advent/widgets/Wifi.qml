@@ -3,10 +3,11 @@
 
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Effects
+
 import Quickshell
 import Quickshell.Widgets
 import Quickshell.Hyprland
-import QtQuick.Effects
 
 import qs.theme
 import qs.services
@@ -19,10 +20,9 @@ Rectangle {
 
     radius: Theme.containerRadius
 
-    color:
-        mouseArea.containsMouse
-        ? Colours.surfaceVariant
-        : "transparent"
+    color: mouseArea.containsMouse
+            ? Colours.surfaceVariant
+            : "transparent"
 
     Behavior on color {
         ColorAnimation {
@@ -48,19 +48,17 @@ Rectangle {
             IconImage {
                 implicitSize: Theme.networkIconSize
 
-                source: 
-                    Network.hasInternet
-                    ? Network.connectionType == "ethernet"
-                        ? "file://" + Quickshell.shellPath("assets/ethernetIcon.svg")
-                        : Network.connectionType == "wifi"
-                            ? "file://" + Quickshell.shellPath("assets/wifiIcon.svg")
-                            : "file://" + Quickshell.shellPath("assets/noInternetIcon.svg")
-                    : "file://" + Quickshell.shellPath("assets/noInternetIcon.svg")
+                source: Network.hasInternet
+                         ? Network.connectionType == "ethernet"
+                            ? "file://" + Quickshell.shellPath("assets/ethernetIcon.svg")
+                            : Network.connectionType == "wifi"
+                                ? "file://" + Quickshell.shellPath("assets/wifiIcon.svg")
+                                : "file://" + Quickshell.shellPath("assets/noInternetIcon.svg")
+                         : "file://" + Quickshell.shellPath("assets/noInternetIcon.svg")
 
-                opacity:
-                    mouseArea.containsMouse
-                    ? 0.0
-                    : 1.0
+                opacity: mouseArea.containsMouse
+                          ? 0.0
+                          : 1.0
 
                 Behavior on opacity {
                     NumberAnimation {
@@ -74,19 +72,17 @@ Rectangle {
             IconImage {
                 implicitSize: Theme.networkIconSize
 
-                source: 
-                    Network.hasInternet
-                    ? Network.connectionType == "ethernet"
-                        ? "file://" + Quickshell.shellPath("assets/ethernetIconHover.svg")
-                        : Network.connectionType == "wifi"
-                            ? "file://" + Quickshell.shellPath("assets/wifiIconHover.svg")
-                            : "file://" + Quickshell.shellPath("assets/noInternetIconHover.svg")
-                    : "file://" + Quickshell.shellPath("assets/noInternetIconHover.svg")
+                source: Network.hasInternet
+                         ? Network.connectionType == "ethernet"
+                            ? "file://" + Quickshell.shellPath("assets/ethernetIconHover.svg")
+                            : Network.connectionType == "wifi"
+                                ? "file://" + Quickshell.shellPath("assets/wifiIconHover.svg")
+                                : "file://" + Quickshell.shellPath("assets/noInternetIconHover.svg")
+                         : "file://" + Quickshell.shellPath("assets/noInternetIconHover.svg")
 
-                opacity:
-                    mouseArea.containsMouse
-                    ? 1.0
-                    : 0.0
+                opacity: mouseArea.containsMouse
+                          ? 1.0
+                          : 0.0
 
                 Behavior on opacity {
                     NumberAnimation {

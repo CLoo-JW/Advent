@@ -98,7 +98,9 @@ hl.bind(mainMod .. " + M",          hl.dsp.exec_cmd(launchPrefix .. CALCULATOR))
 hl.bind(mainMod .. " + W",          hl.dsp.exec_cmd(launchPrefix .. BROWSER))
 hl.bind(mainMod .. " + S",          hl.dsp.exec_cmd(launchPrefix .. MUSIC))
 hl.bind(mainMod .. " + G",          hl.dsp.exec_cmd(launchPrefix .. GAMES))
--- hl.bind(mainMod .. " + W",          hl.dsp.exec_cmd(launchPrefix .. BROWSER)) -- VPN LATER
+hl.bind(mainMod .. " + D",          hl.dsp.exec_cmd(launchPrefix .. DISCORD))
+hl.bind(mainMod .. " + O",          hl.dsp.exec_cmd(launchPrefix .. NOTES))
+hl.bind(mainMod .. " + V",          hl.dsp.exec_cmd(launchPrefix .. VPN)) 
 hl.bind("CONTROL + SHIFT + Escape", hl.dsp.exec_cmd(launchPrefix .. TERMINAL .. " -e btop"))
 
 hl.bind(mainMod .. " + Space",      hl.dsp.exec_cmd(noctCall .. "panel-toggle launcher")) -- TEMP

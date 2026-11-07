@@ -3,10 +3,11 @@
 
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Effects
+
 import Quickshell
 import Quickshell.Widgets
 import Quickshell.Hyprland
-import QtQuick.Effects
 
 import qs.theme
 import qs.services
@@ -68,9 +69,17 @@ Rectangle {
 
             spacing: Theme.statisticsSpacing
 
-            CPU {}
-            GPU {}
-            RAM {}
+            CPU {
+
+            }
+
+            GPU {
+
+            }
+
+            RAM {
+
+            }
         }
     }
 }

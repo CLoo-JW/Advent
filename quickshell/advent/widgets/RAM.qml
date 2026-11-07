@@ -3,10 +3,11 @@
 
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Effects
+
 import Quickshell
 import Quickshell.Widgets
 import Quickshell.Hyprland
-import QtQuick.Effects
 
 import qs.theme
 import qs.services
@@ -19,10 +20,9 @@ Rectangle {
 
     radius: Theme.containerRadius
 
-    color:
-        mouseArea.containsMouse
-        ? Colours.surfaceVariant
-        : "transparent"
+    color: mouseArea.containsMouse
+            ? Colours.surfaceVariant
+            : "transparent"
 
     Behavior on color {
         ColorAnimation {
@@ -50,10 +50,9 @@ Rectangle {
 
                 source: "file://" + Quickshell.shellPath("assets/ramIcon.svg")
 
-                opacity:
-                    mouseArea.containsMouse
-                    ? 0.0
-                    : 1.0
+                opacity: mouseArea.containsMouse
+                          ? 0.0
+                          : 1.0
 
                 Behavior on opacity {
                     NumberAnimation {
@@ -69,10 +68,9 @@ Rectangle {
 
                 source: "file://" + Quickshell.shellPath("assets/ramIconHover.svg")
 
-                opacity:
-                    mouseArea.containsMouse
-                    ? 1.0
-                    : 0.0
+                opacity: mouseArea.containsMouse
+                          ? 1.0
+                          : 0.0
 
                 Behavior on opacity {
                     NumberAnimation {
@@ -98,10 +96,9 @@ Rectangle {
 
                 readonly property int maxValue: Theme.ramUsageMaxValue
 
-                property int gapDegrees: 
-                    value == maxValue || value == 0
-                    ? 0
-                    : 25
+                property int gapDegrees: value == maxValue || value == 0
+                                          ? 0
+                                          : 25
 
                 property color progressStartColour: Colours.primary
                 property color progressMiddleColour: Colours.primary
@@ -119,6 +116,7 @@ Rectangle {
                     return mixColor(progressMiddleColour, progressEndColour, (v - (maxValue / 2)) / (maxValue / 2));
                 }
 
+
                 function mixColor(startColor, endColor, amount) {
                     amount = Math.max(0, Math.min(1, amount));
 
@@ -129,6 +127,7 @@ Rectangle {
                         startColor.a + (endColor.a - startColor.a) * amount
                     );
                 }
+
 
                 Behavior on value {
                     NumberAnimation {
@@ -201,7 +200,6 @@ Rectangle {
 
                             ctx.stroke();
                         }
-
 
                         // Remaining circle
                         if (clampedValue < ramUsage.maxValue) {

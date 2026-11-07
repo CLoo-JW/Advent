@@ -3,10 +3,11 @@
 
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Effects
+
 import Quickshell
 import Quickshell.Widgets
 import Quickshell.Hyprland
-import QtQuick.Effects
 
 import qs.theme
 
@@ -53,8 +54,7 @@ Rectangle {
 
         radius: Theme.containerRadius
 
-        color: 
-        Qt.rgba(
+        color: Qt.rgba(
             Colours.surface.r,
             Colours.surface.g,
             Colours.surface.b,
@@ -70,6 +70,7 @@ Rectangle {
 
             anchors.verticalCenterOffset: 0.5
 
+
             // Activate workspaces
             function activateWorkspace(workspaceId) {
                 const workspace = Hyprland.workspaces.values.find(ws => ws.id === workspaceId);
@@ -84,6 +85,7 @@ Rectangle {
                 Hyprland.dispatch('hl.dsp.focus({ workspace = "' + workspaceId + '" })');
             }
 
+
             // Creates each individual workspace button
             Repeater {
                 model: root.workspaceIds.length
@@ -95,24 +97,23 @@ Rectangle {
 
                     // Get workspace and its ID
                     readonly property int workspaceId: root.workspaceIds[index]
-                    readonly property var workspace: 
-                        Hyprland.workspaces.values.find(
-                            ws => ws.id === workspaceId
-                        )
+                    readonly property var workspace: Hyprland.workspaces.values.find(
+                                                        ws => ws.id === workspaceId
+                                                    )
 
                     // Workspace state
-                    readonly property bool isActive: 
-                        workspace 
-                        ? workspace.active
-                        : false
-                    readonly property bool isOccupied:
-                        workspace
-                        ? workspace.toplevels.values.length > 0
-                        : false
+                    readonly property bool isActive: workspace 
+                                                      ? workspace.active
+                                                      : false
+
+                    readonly property bool isOccupied: workspace
+                                                        ? workspace.toplevels.values.length > 0
+                                                        : false
 
                     // Size & Shape
                     implicitHeight: Theme.workspaceHeight
                     implicitWidth: Theme.workspaceWidth
+
                     radius: Theme.workspaceRadius
 
                     color: "transparent"
@@ -129,12 +130,11 @@ Rectangle {
 
                             implicitSize: Theme.workspaceActiveIconSize
 
-                            opacity: 
-                                mouseArea.containsMouse
-                                ? 0.0
-                                : workspaceButton.isActive
-                                    ? 1.0
-                                    : 0.0
+                            opacity: mouseArea.containsMouse
+                                      ? 0.0
+                                      : workspaceButton.isActive
+                                        ? 1.0
+                                        : 0.0
 
                             source: "file://" + Quickshell.shellPath("assets/adventWorkspaceActive.svg")
 
@@ -152,14 +152,13 @@ Rectangle {
 
                             implicitSize: Theme.workspaceInactiveIconSize
 
-                            opacity: 
-                                mouseArea.containsMouse
-                                ? 0.0
-                                : workspaceButton.isActive
-                                    ? 0.0
-                                    : workspaceButton.isOccupied
-                                        ? 1.0
-                                        : Theme.workspaceUnoccupiedOpacity
+                            opacity: mouseArea.containsMouse
+                                      ? 0.0
+                                      : workspaceButton.isActive
+                                        ? 0.0
+                                        : workspaceButton.isOccupied
+                                            ? 1.0
+                                            : Theme.workspaceUnoccupiedOpacity
 
                             source: "file://" + Quickshell.shellPath("assets/adventWorkspaceInactive.svg")
 
@@ -175,15 +174,13 @@ Rectangle {
                         IconImage {
                             anchors.centerIn: parent
 
-                            implicitSize: 
-                                workspaceButton.isActive
-                                ? Theme.workspaceActiveIconSize + 0.5
-                                : Theme.workspaceInactiveIconSize + 0.5
+                            implicitSize: workspaceButton.isActive
+                                           ? Theme.workspaceActiveIconSize + 0.5
+                                           : Theme.workspaceInactiveIconSize + 0.5
 
-                            opacity: 
-                                mouseArea.containsMouse
-                                ? 1.0
-                                : 0.0
+                            opacity: mouseArea.containsMouse
+                                      ? 1.0
+                                      : 0.0
 
                             source: "file://" + Quickshell.shellPath("assets/adventWorkspaceHover.svg")
 
@@ -195,37 +192,6 @@ Rectangle {
                             }
                         }
                     }
-
-                    // IconImage {
-                    //         anchors.centerIn: parent
-
-                    //         implicitSize: 
-                    //             workspaceButton.isActive
-                    //             ? mouseArea.containsMouse
-                    //                 ? Theme.workspaceActiveIconSize + 0.5
-                    //                 : Theme.workspaceActiveIconSize
-                    //             : mouseArea.containsMouse
-                    //                 ? Theme.workspaceInactiveIconSize + 0.5
-                    //                 :Theme.workspaceInactiveIconSize
-
-                    //         opacity: 
-                    //             workspaceButton.isActive
-                    //             ? 1.0
-                    //             : workspaceButton.isOccupied
-                    //                 ? 1.0
-                    //                 : mouseArea.containsMouse
-                    //                     ? 1.0
-                    //                     : Theme.workspaceUnoccupiedOpacity
-
-                    //         source: 
-                    //             mouseArea.containsMouse
-                    //             ? "file://" + Quickshell.shellPath("assets/adventWorkspaceHover.svg")
-                    //             : workspaceButton.isActive
-                    //                 ? "file://" + Quickshell.shellPath("assets/adventWorkspaceActive.svg")
-                    //                 : "file://" + Quickshell.shellPath("assets/adventWorkspaceInactive.svg")
-                    //     }
-
-                    
 
                     // Mouse interaction
                     MouseArea {

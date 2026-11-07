@@ -8,7 +8,9 @@ import QtQuick
 
 Singleton {
     // Temp
-    readonly property color background: "#564F83"
+    // readonly property color background: "#564F83"
+    // readonly property color background: "#595575"
+    readonly property color background: "#555058"
     readonly property color surface: "#1a1a1a"
     readonly property color surfaceVariant: "#0f0e0e"
 

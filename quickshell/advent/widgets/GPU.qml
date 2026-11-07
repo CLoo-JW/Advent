@@ -3,10 +3,11 @@
 
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Effects
+
 import Quickshell
 import Quickshell.Widgets
 import Quickshell.Hyprland
-import QtQuick.Effects
 
 import qs.theme
 import qs.services
@@ -129,6 +130,7 @@ Rectangle {
                     return mixColor(progressMiddleColour, progressEndColour, (v - (maxValue / 2)) / (maxValue / 2));
                 }
 
+
                 function mixColor(startColor, endColor, amount) {
                     amount = Math.max(0, Math.min(1, amount));
 
@@ -139,6 +141,7 @@ Rectangle {
                         startColor.a + (endColor.a - startColor.a) * amount
                     );
                 }
+
 
                 Behavior on value {
                     NumberAnimation {
@@ -211,7 +214,6 @@ Rectangle {
 
                             ctx.stroke();
                         }
-
 
                         // Remaining circle
                         if (clampedValue < gpuUsage.maxValue) {
@@ -315,6 +317,7 @@ Rectangle {
                     return mixColor(progressMiddleColour, progressEndColour, (v - (maxValue / 2)) / (maxValue / 2));
                 }
 
+
                 function mixColor(startColor, endColor, amount) {
                     amount = Math.max(0, Math.min(1, amount));
 
@@ -325,6 +328,7 @@ Rectangle {
                         startColor.a + (endColor.a - startColor.a) * amount
                     );
                 }
+
 
                 Behavior on value {
                     NumberAnimation {
@@ -398,7 +402,6 @@ Rectangle {
                             ctx.stroke();
                         }
 
-
                         // Remaining circle
                         if (clampedValue < gpuTemperature.maxValue) {
                             const progressStart = startAngle + gapAngle / 2;
@@ -445,18 +448,12 @@ Rectangle {
                 }
 
                 onValueChanged: temperature.requestPaint()
-
                 onGapDegreesChanged: temperature.requestPaint()
-
                 onLineWidthChanged: temperature.requestPaint()
-
                 onProgressColourChanged: temperature.requestPaint()
-
                 onRemainingColourChanged: temperature.requestPaint()
             }
         }
-
-        
     }
 
     // Mouse interaction

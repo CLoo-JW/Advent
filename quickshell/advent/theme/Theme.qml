@@ -4,6 +4,7 @@
 pragma Singleton
 
 import QtQuick
+
 import Quickshell
 import Quickshell.Services.SystemTray
 
@@ -27,12 +28,13 @@ Singleton {
     readonly property int backgroundContainerWidth: 10
     readonly property int containerRadius: 50
     readonly property int innerHeight: 30
-    readonly property double innerContainerOpacity: 0.85
+    readonly property double innerContainerOpacity: 0.90
     readonly property double outerContainerOpacity: 0.6
     readonly property int containerHighlightDuration: 120
     readonly property int iconSwitchDuration: 120
     
     // Workspaces
+    readonly property int workspaceInnerWidth: (workspaceWidth * 5) + (workspaceSpacing * 4) + 16
     readonly property int workspaceSpacing: 8
     readonly property int workspaceWidth: 28
     readonly property int workspaceHeight: 28
@@ -40,7 +42,6 @@ Singleton {
     readonly property int workspaceActiveIconSize: 24
     readonly property int workspaceInactiveIconSize: 18
     readonly property double workspaceUnoccupiedOpacity: 0.2
-    readonly property int workspaceInnerWidth: 200
 
     // Power/Menu Button
     readonly property int powerButtonIconSize: 24
@@ -49,7 +50,7 @@ Singleton {
     readonly property int buttonRadius: 50
 
     // Clock
-    readonly property int clockInnerWidth: clickIconSize + clockSpacing + clockTextWidth + 26
+    readonly property int clockInnerWidth: clickIconSize + clockSpacing + clockTextWidth + 24
     readonly property int clickIconSize: 22
     readonly property int clockSpacing: 12
     readonly property int timeSpacing: 8
@@ -67,7 +68,7 @@ Singleton {
     readonly property int controlInnerWidth: volumeInnerWidth + microphoneInnerWidth + networkInnerWidth + notificationInnerWidth
 
     // Volume
-    readonly property int volumeInnerWidth: 76
+    readonly property int volumeInnerWidth: 74
     readonly property int volumeIconSize: 18
     readonly property int volumeSpacing: 5
     readonly property int volumeTextWidth: volumeFontMetrics.advanceWidth("100%")
@@ -82,7 +83,7 @@ Singleton {
     // Microphone
     readonly property int microphoneInnerWidth: 
         Audio.inputAvailable 
-        ? 76
+        ? 74
         : 38
     readonly property int microphoneIconSize: 18
     readonly property int microphoneTextWidth: microphoneFontMetrics.advanceWidth("100%")
@@ -95,7 +96,7 @@ Singleton {
     }
 
     // Network
-    readonly property int networkInnerWidth: networkTextWidth + networkIconSize + networkSpacing + 20
+    readonly property int networkInnerWidth: networkTextWidth + networkIconSize + networkSpacing + 18
     readonly property int networkIconSize: 18
     readonly property int networkSpacing: 2
     readonly property int networkTextWidth: 
@@ -114,9 +115,9 @@ Singleton {
     readonly property int notificationInnerWidth: 
         Alerts.hasNotifications && !Alerts.muteNotifications
         ? Alerts.count > 9
-            ? 58
-            : 50
-        : 42
+            ? 56
+            : 48
+        : 40
     readonly property int notificationIconSize: 20
     readonly property int notificationSpacing: 2
     readonly property int notificationTextWidth: 
@@ -137,7 +138,7 @@ Singleton {
     readonly property int trayInnerWidth: (SystemTray.items.values.length * trayItemWidth)
     readonly property int traySpacing: 0
     readonly property int trayGlowDuration: 120
-    readonly property int trayItemWidth: 44
+    readonly property int trayItemWidth: 40
     readonly property int trayItemSize: 20
 
     // Statistics
@@ -178,6 +179,18 @@ Singleton {
     readonly property int ramTextWidth: ramFontMetrics.advanceWidth("99.9 GB")
     FontMetrics {
         id: ramFontMetrics
+
+        font.family: Theme.fontFamily
+        font.pixelSize: Theme.fontSizeNormal
+        font.weight: Font.Medium
+    }
+
+    // Player
+    readonly property int playerTextWidth: playerFontMetrics.advanceWidth(Media.artist != "" 
+                                                                            ? Media.title + " - " + Media.artist 
+                                                                            : Media.title)
+    FontMetrics {
+        id: playerFontMetrics
 
         font.family: Theme.fontFamily
         font.pixelSize: Theme.fontSizeNormal

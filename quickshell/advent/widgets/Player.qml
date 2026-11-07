@@ -4,10 +4,11 @@
 
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Effects
+
 import Quickshell
 import Quickshell.Widgets
 import Quickshell.Hyprland
-import QtQuick.Effects
 
 import qs.theme
 import qs.services
@@ -49,12 +50,13 @@ Rectangle {
         anchors.centerIn: parent
 
         implicitHeight: Theme.innerHeight
-        implicitWidth: 260
+        implicitWidth: Theme.playerTextWidth < 150
+                        ? (260 + 5) - (150 - Theme.playerTextWidth)
+                        : 260
 
         radius: Theme.containerRadius
 
-        color: 
-            mouseArea.containsMouse
+        color: mouseArea.containsMouse
             ? Colours.surfaceVariant
             : Qt.rgba(
                 Colours.surface.r,
@@ -84,6 +86,8 @@ Rectangle {
                 implicitWidth: 22
                 implicitHeight: 22
 
+                visible: Media.artUrl
+
                 Item {
                     width: mediaImage.width * 4
                     height: mediaImage.height * 4
@@ -98,6 +102,7 @@ Rectangle {
                         anchors.fill: parent
 
                         source: Media.artUrl
+
                         fillMode: Image.PreserveAspectCrop
 
                         smooth: true
@@ -125,6 +130,7 @@ Rectangle {
                         antialiasing: true
 
                         visible: false
+
                         layer.enabled: true
                         layer.smooth: true
                     }
@@ -170,7 +176,11 @@ Rectangle {
             Item {
                 id: titleContainer
 
-                implicitWidth: 150
+                implicitWidth: Media.artUrl
+                                ? Theme.playerTextWidth < 150
+                                    ? Theme.playerTextWidth + 5
+                                    : 150
+                                : 182
                 implicitHeight: Theme.innerHeight
 
                 clip: true
@@ -180,31 +190,26 @@ Rectangle {
 
                     anchors {
                         left: parent.left
-                        verticalCenter: parent.verticalCenter
+                        right: parent.right
+                        top: parent.top
+                        bottom: parent.bottom
                     }
 
-                    width: parent.width
+                    verticalAlignment: Text.AlignVCenter
 
-                    opacity: 
-                        !mouseArea.containsMouse || (titleText.implicitWidth < titleContainer.width)
-                        ? 1.0
-                        : 0.0
-
-                    // Behavior on opacity {
-                    //     NumberAnimation {
-                    //         duration: 50
-                    //         easing.type: Easing.OutSine
-                    //     }
-                    // }
+                    opacity: !mouseArea.containsMouse || (titleText.implicitWidth < titleContainer.width)
+                                ? 1.0
+                                : 0.0
 
                     wrapMode: Text.NoWrap
 
-                    elide: Text.ElideRight
+                    elide: Theme.playerTextWidth < 150
+                            ? Text.ElideNone
+                            : Text.ElideRight
 
-                    text: 
-                        Media.artist != ""
-                        ? Media.title + " - " + Media.artist
-                        : Media.title
+                    text: Media.artist != ""
+                            ? Media.title + " - " + Media.artist
+                            : Media.title
 
                     color: Colours.text
 
@@ -218,17 +223,9 @@ Rectangle {
 
                     anchors.verticalCenter: parent.verticalCenter
 
-                    opacity: 
-                        mouseArea.containsMouse && (titleText.implicitWidth > titleContainer.width)
-                        ? 1.0
-                        : 0.0
-
-                    // Behavior on opacity {
-                    //     NumberAnimation {
-                    //         duration: 50
-                    //         easing.type: Easing.OutSine
-                    //     }
-                    // }
+                    opacity: mouseArea.containsMouse && (titleText.implicitWidth > titleContainer.width)
+                                ? 1.0
+                                : 0.0
 
                     spacing: 5
 
@@ -242,6 +239,10 @@ Rectangle {
                             ? Media.title + " - " + Media.artist
                             : Media.title
 
+                        transform: Translate {
+                            y: 0.5
+                        }
+
                         color: Colours.text
 
                         font.family: Theme.fontFamily
@@ -250,10 +251,13 @@ Rectangle {
                     }
 
                     Text {
-                        text: 
-                            Media.artist != ""
-                            ? Media.title + " - " + Media.artist
-                            : Media.title
+                        text: Media.artist != ""
+                                ? Media.title + " - " + Media.artist
+                                : Media.title
+
+                        transform: Translate {
+                            y: 0.5
+                        }
 
                         wrapMode: Text.NoWrap
 
@@ -274,27 +278,15 @@ Rectangle {
                     }
 
                     NumberAnimation {
-                        
-
                         target: scrollingRow
+
                         property: "x"
 
                         from: 0
 
-                        to:
-                            -(
-                                scrollingText.implicitWidth
-                                + scrollingRow.spacing
-                            )
+                        to: -(scrollingText.implicitWidth + scrollingRow.spacing)
 
-                        duration:
-                            Math.max(
-                                3000,
-                                (
-                                    scrollingText.implicitWidth
-                                    + scrollingRow.spacing
-                                ) * 25
-                            )
+                        duration: Math.max(3000, (scrollingText.implicitWidth + scrollingRow.spacing) * 25)
 
                         easing.type: Easing.Linear
 
@@ -311,8 +303,7 @@ Rectangle {
                     x: -3
                 }
 
-                readonly property int barCount:
-                    Visualiser.barCount
+                readonly property int barCount: Visualiser.barCount
 
                 property double barWidth: 1.5
                 property int barSpacing: 4
@@ -320,50 +311,30 @@ Rectangle {
                 property int minBarHeight: 3
                 property int maxBarHeight: 18
 
-                implicitWidth:
-                    (barCount * barWidth)
-                    + (
-                        (barCount - 1)
-                        * barSpacing
-                    )
-
-                implicitHeight:
-                    maxBarHeight
-
+                implicitWidth: (barCount * barWidth) + ((barCount - 1) * barSpacing)
+                implicitHeight: maxBarHeight
 
                 Row {
                     anchors.fill: parent
 
-                    spacing:
-                        audioWaves.barSpacing
-
+                    spacing: audioWaves.barSpacing
 
                     Repeater {
-                        model:
-                            audioWaves.barCount
-
+                        model: audioWaves.barCount
 
                         delegate: Item {
-                            width:
-                                audioWaves.barWidth
+                            width: audioWaves.barWidth
 
-                            height:
-                                audioWaves.maxBarHeight
-
+                            height: audioWaves.maxBarHeight
 
                             // Slightly exaggerates quiet frequencies.
-                            readonly property real visualValue:
-                                Math.pow(
-                                    Visualiser.values[index],
-                                    0.7
-                                )
+                            readonly property real visualValue: Math.pow(Visualiser.values[index], 0.7)
 
                             Rectangle {
                                 width: parent.width
-                                height:
-                                    Media.playing
-                                    ? audioWaves.minBarHeight + (visualValue * (audioWaves.maxBarHeight - audioWaves.minBarHeight))
-                                    : audioWaves.minBarHeight
+                                height: Media.playing
+                                        ? audioWaves.minBarHeight + (visualValue * (audioWaves.maxBarHeight - audioWaves.minBarHeight))
+                                        : audioWaves.minBarHeight
 
                                 anchors.bottom: parent.bottom
 
@@ -404,9 +375,11 @@ Rectangle {
 
             cursorShape: Qt.PointingHandCursor
 
-            acceptedButtons:
-                Qt.LeftButton | 
-                Qt.RightButton
+            acceptedButtons: Qt.LeftButton | 
+                             Qt.RightButton |
+                             Qt.MiddleButton |
+                             Qt.XButton1 |
+                             Qt.XButton2
 
             onEntered: {
                 if (titleText.implicitWidth > titleContainer.width) {
@@ -423,9 +396,21 @@ Rectangle {
             onClicked: mouse => {
                 if (mouse.button === Qt.LeftButton) {
                     // Media center opens
+                    console.log(
+                Media.artUrl
+            );
                 }
                 else if (mouse.button === Qt.RightButton) {
                     Media.togglePlaying();
+                }
+                else if (mouse.button === Qt.MiddleButton) {
+                    Media.closePlayer();
+                }
+                else if (mouse.button === Qt.XButton1) {
+                    Media.previous();
+                }
+                else if (mouse.button === Qt.XButton2) {
+                    Media.next();
                 }
             }
 
