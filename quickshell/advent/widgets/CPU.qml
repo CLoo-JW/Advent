@@ -177,14 +177,6 @@ Rectangle {
 
                         ctx.lineCap = "round";
 
-                        const progressGradient =
-                            ctx.createLinearGradient(
-                                0,
-                                0,
-                                width,
-                                height
-                            );
-
                         // Progress
                         if (clampedValue > 0) {
                             const progressStart = startAngle + gapAngle / 2;
@@ -364,14 +356,6 @@ Rectangle {
                         ctx.lineWidth = cpuTemperature.lineWidth;
 
                         ctx.lineCap = "round";
-
-                        const progressGradient =
-                            ctx.createLinearGradient(
-                                0,
-                                0,
-                                width,
-                                height
-                            );
 
                         // Progress
                         if (clampedValue > 0) {

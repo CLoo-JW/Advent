@@ -750,7 +750,7 @@ Singleton {
 
     // CONTROLS
     function closePlayer() {
-        selectedPlayerId = "";
+        clearSelection();
     }
 
 

@@ -39,8 +39,7 @@ Item {
             0.64
         )
 
-    readonly property color cardBorderColour:
-        Colours.surfaceVariant
+    readonly property color cardBorderColour: Colours.surfaceVariant
 
     readonly property color mutedTextColour:
         Qt.rgba(
@@ -57,6 +56,18 @@ Item {
     ColumnLayout {
         anchors.fill: parent
         spacing: 12
+
+        Rectangle {
+            Layout.fillWidth: true
+            Layout.preferredHeight: 124
+
+            radius: 20
+            color: root.cardBorderColour
+
+            border.width: 3
+            border.color: root.mutedTextColour
+            
+        }
 
         // -----------------------------------------------------
         // HEADER

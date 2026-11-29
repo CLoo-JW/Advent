@@ -396,9 +396,6 @@ Rectangle {
             onClicked: mouse => {
                 if (mouse.button === Qt.LeftButton) {
                     // Media center opens
-                    console.log(
-                Media.artUrl
-            );
                 }
                 else if (mouse.button === Qt.RightButton) {
                     Media.togglePlaying();

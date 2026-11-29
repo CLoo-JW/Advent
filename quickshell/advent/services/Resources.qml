@@ -28,6 +28,13 @@ Singleton {
     readonly property string ramUsedText: formatBytes(ramUsedBytes)
     readonly property string ramTotalText: formatBytes(ramTotalBytes)
 
+    readonly property var preferredLabels: [
+            "Tctl",
+            "Tdie",
+            "Package id 0",
+            "CPU"
+        ]
+
     // Get CPU usage
     Process {
         id: cpuCheck
@@ -223,7 +230,7 @@ Singleton {
     }
 
     Timer {
-        interval: 2000
+        interval: 5000
         repeat: true
         running: true
         triggeredOnStart: true
@@ -244,18 +251,11 @@ Singleton {
 
     // For finding CPU temperature
     function findCpuTemperature(data) {
-        const preferredLabels = [
-            "Tctl",
-            "Tdie",
-            "Package id 0",
-            "CPU"
-        ];
-
         // First look for common CPU temperature labels
         for (const chipName in data) {
             const chip = data[chipName];
 
-            for (const label of preferredLabels) {
+            for (const label of root.preferredLabels) {
                 if (!chip[label]) {
                     continue;
                 }

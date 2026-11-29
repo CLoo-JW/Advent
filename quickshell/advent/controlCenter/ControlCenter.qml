@@ -17,18 +17,10 @@ import qs.controlCenter.tabs
 Scope {
     id: root
 
-
-    // =========================================================
     // PUBLIC STATE
-    // =========================================================
+    property var anchorItem: null
 
-    property var anchorItem:
-        null
-
-
-    property string currentPage:
-        "volume"
-
+    property string currentPage: "volume"
 
     // This controls the VISUAL open/close state.
     //
@@ -37,9 +29,7 @@ Scope {
     //
     // false:
     //      popup is closing/closed
-    property bool contentShown:
-        false
-
+    property bool contentShown: false
 
     // IMPORTANT:
     //
@@ -50,270 +40,173 @@ Scope {
     //
     // This means Control.qml also starts its reverse animation
     // immediately when close() is called.
-    readonly property bool opened:
-        contentShown
+    readonly property bool opened: contentShown
 
-
-    // =========================================================
     // GEOMETRY
-    // =========================================================
+    readonly property int bodyWidth: 650
 
-    readonly property int bodyWidth:
-        650
+    readonly property int bodyHeight: 520
 
-
-    readonly property int bodyHeight:
-        520
-
-
-    // =========================================================
     // CONNECTOR
-    // =========================================================
+    readonly property int connectorHeight: 4
 
-    readonly property int connectorHeight:
-        4
+    readonly property real connectorWidth: anchorItem
+                                            ? anchorItem.width
+                                            : 220
 
+    readonly property real connectorLeft: bodyWidth - connectorWidth
 
-    readonly property real connectorWidth:
-        anchorItem
-        ? anchorItem.width
-        : 220
-
-
-    readonly property real connectorLeft:
-        bodyWidth
-        - connectorWidth
-
-
-    // =========================================================
     // POPUP BODY
-    // =========================================================
+    readonly property int outerRadius: 24
 
-    readonly property int outerRadius:
-        24
+    readonly property int innerMargin: 6
 
-
-    readonly property int innerMargin:
-        6
-
-
-    // =========================================================
     // ANCHOR POSITION
-    // =========================================================
+    // readonly property real anchorBottomFromBarTop:(Theme.barHeight + (anchorItem
+    //                                                                    ? anchorItem.height
+    //                                                                    : Theme.innerHeight)) / 2
 
-    readonly property real anchorBottomFromBarTop:
-        (
-            Theme.barHeight
-            + (
-                anchorItem
-                ? anchorItem.height
-                : Theme.innerHeight
-            )
-        ) / 2
-
-
-    // =========================================================
     // COLOURS
-    // =========================================================
+    readonly property color outerColour: Qt.rgba(
+                                            Colours.background.r,
+                                            Colours.background.g,
+                                            Colours.background.b,
+                                            Theme.outerContainerOpacity
+                                        )
 
-    readonly property color outerColour:
-        Qt.rgba(
-            Colours.background.r,
-            Colours.background.g,
-            Colours.background.b,
-            Theme.outerContainerOpacity
-        )
+    readonly property color innerColour: Qt.rgba(
+                                            Colours.surface.r,
+                                            Colours.surface.g,
+                                            Colours.surface.b,
+                                            0.90
+                                        )
 
-
-    readonly property color innerColour:
-        Qt.rgba(
-            Colours.surface.r,
-            Colours.surface.g,
-            Colours.surface.b,
-            0.90
-        )
-
-
-    // =========================================================
     // TABS
-    // =========================================================
-
     readonly property var pages: [
         {
-            key:
-                "notifications",
+            key: "notifications",
 
-            icon:
-                "preferences-system-notifications-symbolic"
+            icon: "preferences-system-notifications-symbolic"
         },
 
         {
-            key:
-                "wifi",
+            key: "wifi",
 
-            icon:
-                "network-wireless-signal-excellent-symbolic"
+            icon: "network-wireless-signal-excellent-symbolic"
         },
 
         {
-            key:
-                "microphone",
+            key: "microphone",
 
-            icon:
-                "microphone-sensitivity-high-symbolic"
+            icon: "microphone-sensitivity-high-symbolic"
         },
 
         {
-            key:
-                "volume",
+            key: "volume",
 
-            icon:
-                "audio-volume-high-symbolic"
+            icon: "audio-volume-high-symbolic"
         }
     ]
 
 
     function pageIndex(page) {
-        for (
-            let i = 0;
-            i < pages.length;
-            i++
-        ) {
-            if (
-                pages[i].key
-                === page
-            ) {
+        for (let i = 0; i < pages.length; i++) {
+            if (pages[i].key === page) {
                 return i;
             }
         }
-
 
         return 3;
     }
 
 
-    // =========================================================
     // OPEN
-    // =========================================================
-
-    function openPage(
-        page,
-        item
-    ) {
-        if (!item)
+    function openPage(page, item) {
+        if (!item) {
             return;
-
+        }
 
         // Stop a previous closing timer if the user
         // reopens the popup before it finishes closing.
         closeTimer.stop();
 
+        currentPage = page;
 
-        currentPage =
-            page;
-
-
-        anchorItem =
-            item;
-
+        anchorItem = item;
 
         // Reset the animation state before showing.
-        contentShown =
-            false;
-
+        contentShown = false;
 
         // The native PopupWindow needs to exist before
         // HyprlandFocusGrab can grab it.
-        popup.visible =
-            true;
-
+        popup.visible = true;
 
         // Recalculate position using the current
         // Control {} widget.
         popup.anchor.updateAnchor();
 
+        // openTimer.start();
 
         // Wait until the PopupWindow has actually been
         // created and made visible.
         Qt.callLater(() => {
-
             // Start opening animation.
-            contentShown =
-                true;
-
+            contentShown = true;
 
             // Grab focus AFTER the popup exists.
             //
             // Clicking outside will now trigger
             // focusGrab.onCleared instead of immediately
             // destroying the PopupWindow.
-            focusGrab.active =
-                true;
+            focusGrab.active = true;
         });
     }
 
+    // Timer {
+    //     id: openTimer
 
-    // =========================================================
+    //     interval: 1000
+
+    //     repeat: false
+
+    //     onTriggered: {
+    //         contentShown = true;
+    //         focusGrab.active = true;
+    //     }
+    // }
+
+
     // TOGGLE
-    // =========================================================
-
-    function togglePage(
-        page,
-        item
-    ) {
+    function togglePage(page, item) {
         // Same page clicked while open:
         //
         // close it.
-        if (
-            popup.visible
-            && contentShown
-            && currentPage === page
-            && anchorItem === item
-        ) {
+        if (popup.visible && contentShown && currentPage === page && anchorItem === item) {
             close();
 
             return;
         }
 
-
         // Popup already open but another tab was requested.
         //
         // Just switch pages instead of reopening the window.
-        if (
-            popup.visible
-            && contentShown
-            && anchorItem === item
-        ) {
-            currentPage =
-                page;
+        if (popup.visible && contentShown && anchorItem === item) {
+            currentPage = page;
 
             return;
         }
 
-
-        openPage(
-            page,
-            item
-        );
+        openPage(page, item);
     }
 
 
-    // =========================================================
     // CLOSE
-    // =========================================================
-
     function close() {
-        if (
-            !popup.visible
-            || !contentShown
-        ) {
+        if (!popup.visible || !contentShown) {
             return;
         }
 
-
-        // -----------------------------------------------------
         // START REVERSE ANIMATION
-        // -----------------------------------------------------
         //
         // scale:
         //
@@ -335,10 +228,7 @@ Scope {
         //
         // so its right→left opening animation also
         // reverses immediately.
-
-        contentShown =
-            false;
-
+        contentShown = false;
 
         // If close() came from clicking the Control widget
         // itself rather than an outside click, the focus grab
@@ -346,10 +236,8 @@ Scope {
         //
         // Release it manually.
         if (focusGrab.active) {
-            focusGrab.active =
-                false;
+            focusGrab.active = false;
         }
-
 
         // Do NOT hide PopupWindow yet.
         //
@@ -357,43 +245,28 @@ Scope {
         closeTimer.restart();
     }
 
-
-    // =========================================================
     // CLOSE TIMER
-    // =========================================================
     //
     // Scale animation:
     //
     //      230 ms
     //
     // Native PopupWindow is hidden slightly afterward.
-
     Timer {
         id: closeTimer
 
+        interval: 450
 
-        interval:
-            410
-
-
-        repeat:
-            false
-
+        repeat: false
 
         onTriggered: {
-            popup.visible =
-                false;
+            popup.visible = false;
 
-
-            focusGrab.active =
-                false;
+            focusGrab.active = false;
         }
     }
 
-
-    // =========================================================
     // HYPRLAND OUTSIDE-CLICK DETECTION
-    // =========================================================
     //
     // PopupWindow's normal:
     //
@@ -422,57 +295,30 @@ Scope {
     HyprlandFocusGrab {
         id: focusGrab
 
-
-        windows: [
-            popup
-        ]
-
+        windows: [popup]
 
         onCleared: {
             // Ignore cleared events caused by us manually
             // releasing the grab during an existing close.
-            if (
-                popup.visible
-                && root.contentShown
-            ) {
+            if (popup.visible && root.contentShown) {
                 root.close();
             }
         }
     }
 
-
-    // =========================================================
     // POPUP WINDOW
-    // =========================================================
-
     PopupWindow {
         id: popup
 
-
-        // =====================================================
         // SIZE
-        // =====================================================
+        implicitWidth: root.bodyWidth
+        implicitHeight: root.connectorHeight + root.bodyHeight
 
-        implicitWidth:
-            root.bodyWidth
+        color: "transparent"
 
+        visible: false
 
-        implicitHeight:
-            root.connectorHeight
-            + root.bodyHeight
-
-
-        color:
-            "transparent"
-
-
-        visible:
-            false
-
-
-        // =====================================================
         // IMPORTANT
-        // =====================================================
         //
         // MUST be false.
         //
@@ -480,98 +326,52 @@ Scope {
         // when clicking outside and bypasses close().
         //
         // HyprlandFocusGrab above handles outside clicks.
+        grabFocus: false
 
-        grabFocus:
-            false
-
-
-        // =====================================================
         // ANCHOR
-        // =====================================================
+        anchor.item: root.anchorItem
 
-        anchor.item:
-            root.anchorItem
+        anchor.edges: Edges.Bottom | Edges.Right
 
+        anchor.gravity: Edges.Bottom | Edges.Left
 
-        anchor.edges:
-            Edges.Bottom
-            | Edges.Right
+        anchor.adjustment: PopupAdjustment.SlideX | PopupAdjustment.SlideY
 
+        anchor.margins.top: 0
 
-        anchor.gravity:
-            Edges.Bottom
-            | Edges.Left
-
-
-        anchor.adjustment:
-            PopupAdjustment.SlideX
-            | PopupAdjustment.SlideY
-
-
-        anchor.margins.top:
-            0
-
-
-        // =====================================================
         // WINDOW VISIBILITY
-        // =====================================================
-
         onVisibleChanged: {
             if (!visible) {
-
                 // Reset all state if the native window is
                 // somehow closed externally.
-                root.contentShown =
-                    false;
+                root.contentShown = false;
 
-
-                focusGrab.active =
-                    false;
+                focusGrab.active = false;
             }
         }
 
-
-        // =====================================================
         // ANIMATED CONTENT
-        // =====================================================
-
         Item {
             id: animatedContent
 
 
-            anchors.fill:
-                parent
-
+            anchors.fill: parent
 
             // Popup expands from the Control widget,
             // which is on the top-right.
-            transformOrigin:
-                Item.TopRight
+            transformOrigin: Item.TopRight
 
-
-            // -------------------------------------------------
             // SCALE
-            // -------------------------------------------------
+            scale: root.contentShown
+                    ? 1.0
+                    : 0.10
 
-            scale:
-                root.contentShown
-                ? 1.0
-                : 0.10
-
-
-            // -------------------------------------------------
             // OPACITY
-            // -------------------------------------------------
+            opacity: root.contentShown
+                      ? 1.0
+                      : 0.0
 
-            opacity:
-                root.contentShown
-                ? 1.0
-                : 0.0
-
-
-            // =================================================
             // SCALE ANIMATION
-            // =================================================
             //
             // OPEN:
             //
@@ -582,311 +382,160 @@ Scope {
             //
             //     1.0 → 0.10
             //     InCubic
-
             Behavior on scale {
                 NumberAnimation {
-                    duration:
-                        root.contentShown
-                        ? 400
-                        : 230
+                    duration: 400
 
-
-                    easing.type:
-                        root.contentShown
-                        ? Easing.OutCubic
-                        : Easing.InCubic
+                    easing.type: Easing.OutCubic
                 }
             }
 
-
-            // =================================================
             // OPACITY ANIMATION
-            // =================================================
-
             Behavior on opacity {
                 NumberAnimation {
-                    duration:
-                        root.contentShown
-                        ? 350
-                        : 145
+                    duration: 400
 
-
-                    easing.type:
-                        root.contentShown
-                        ? Easing.OutCubic
-                        : Easing.InCubic
+                    easing.type:Easing.OutCubic
                 }
             }
 
-
-            // =================================================
             // OUTER SHELL
-            // =================================================
-
             Shape {
                 id: outerShell
 
+                anchors.fill: parent
 
-                anchors.fill:
-                    parent
-
-
-                preferredRendererType:
-                    Shape.CurveRenderer
-
+                preferredRendererType: Shape.CurveRenderer
 
                 ShapePath {
-                    strokeColor:
-                        "transparent"
+                    strokeColor: "transparent"
 
+                    fillColor: root.outerColour
 
-                    fillColor:
-                        root.outerColour
-
-
-                    // =========================================
                     // CONNECTOR TOP-LEFT
-                    // =========================================
-
-                    startX:
-                        root.connectorLeft
-
+                    startX: root.connectorLeft
 
                     startY:
                         0
 
-
-                    // =========================================
                     // CONNECTOR TOP
-                    // =========================================
-
                     PathLine {
-                        x:
-                            animatedContent.width
+                        x: animatedContent.width
 
-
-                        y:
-                            0
+                        y: 0
                     }
 
-
-                    // =========================================
                     // RIGHT SIDE
-                    // =========================================
-
                     PathLine {
-                        x:
-                            animatedContent.width
+                        x: animatedContent.width
 
-
-                        y:
-                            animatedContent.height
-                            - root.outerRadius
+                        y: animatedContent.height - root.outerRadius
                     }
 
-
-                    // =========================================
                     // BOTTOM-RIGHT
-                    // =========================================
-
                     PathQuad {
-                        controlX:
-                            animatedContent.width
+                        controlX: animatedContent.width
 
+                        controlY: animatedContent.height
 
-                        controlY:
-                            animatedContent.height
+                        x: animatedContent.width - root.outerRadius
 
-
-                        x:
-                            animatedContent.width
-                            - root.outerRadius
-
-
-                        y:
-                            animatedContent.height
+                        y: animatedContent.height
                     }
 
-
-                    // =========================================
                     // BOTTOM EDGE
-                    // =========================================
-
                     PathLine {
-                        x:
-                            root.outerRadius
+                        x: root.outerRadius
 
 
-                        y:
-                            animatedContent.height
+                        y: animatedContent.height
                     }
 
-
-                    // =========================================
                     // BOTTOM-LEFT
-                    // =========================================
-
                     PathQuad {
-                        controlX:
-                            0
+                        controlX: 0
 
+                        controlY: animatedContent.height
 
-                        controlY:
-                            animatedContent.height
+                        x: 0
 
-
-                        x:
-                            0
-
-
-                        y:
-                            animatedContent.height
-                            - root.outerRadius
+                        y: animatedContent.height - root.outerRadius
                     }
 
-
-                    // =========================================
                     // LEFT SIDE
-                    // =========================================
-
                     PathLine {
-                        x:
-                            0
+                        x: 0
 
-
-                        y:
-                            root.connectorHeight
-                            + root.outerRadius
+                        y: root.connectorHeight + root.outerRadius
                     }
 
-
-                    // =========================================
                     // BODY TOP-LEFT
-                    // =========================================
-
                     PathQuad {
-                        controlX:
-                            0
+                        controlX: 0
 
+                        controlY: root.connectorHeight
 
-                        controlY:
-                            root.connectorHeight
+                        x: root.outerRadius
 
-
-                        x:
-                            root.outerRadius
-
-
-                        y:
-                            root.connectorHeight
+                        y: root.connectorHeight
                     }
 
-
-                    // =========================================
                     // BODY TOP
-                    // =========================================
-
                     PathLine {
-                        x:
-                            root.connectorLeft
+                        x: root.connectorLeft
 
-
-                        y:
-                            root.connectorHeight
+                        y: root.connectorHeight
                     }
 
-
-                    // =========================================
                     // CONNECTOR LEFT
-                    // =========================================
                     //
                     // Sharp 90 degree corner.
-
                     PathLine {
-                        x:
-                            root.connectorLeft
+                        x: root.connectorLeft
 
-
-                        y:
-                            0
+                        y: 0
                     }
                 }
             }
 
-
-            // =================================================
             // INNER DARK BODY
-            // =================================================
-
             Rectangle {
                 id: innerBackground
 
+                x: root.innerMargin
 
-                x:
-                    root.innerMargin
+                y: root.connectorHeight + root.innerMargin
 
+                width: parent.width - root.innerMargin * 2
 
-                y:
-                    root.connectorHeight
-                    + root.innerMargin
+                height: root.bodyHeight - root.innerMargin * 2
 
+                radius: root.outerRadius - 7
 
-                width:
-                    parent.width
-                    - root.innerMargin * 2
+                color: root.innerColour
 
+                border.width: 1
 
-                height:
-                    root.bodyHeight
-                    - root.innerMargin * 2
+                border.color: Qt.rgba(
+                                Colours.surfaceVariant.r,
+                                Colours.surfaceVariant.g,
+                                Colours.surfaceVariant.b,
+                                0.20
+                            )
 
+                antialiasing: true
 
-                radius:
-                    root.outerRadius
-                    - 7
-
-
-                color:
-                    root.innerColour
-
-
-                border.width:
-                    1
-
-
-                border.color:
-                    Qt.rgba(
-                        Colours.surfaceVariant.r,
-                        Colours.surfaceVariant.g,
-                        Colours.surfaceVariant.b,
-                        0.20
-                    )
-
-
-                antialiasing:
-                    true
-
-
-                // =============================================
                 // CONTROL CENTER CONTENT
-                // =============================================
-
                 RowLayout {
-                    anchors.fill:
-                        parent
+                    anchors.fill: parent
 
+                    anchors.margins: 14
 
-                    anchors.margins:
-                        14
+                    // spacing: 14
 
-
-                    spacing:
-                        14
-
-
-                    // // =========================================
-                    // // LEFT TAB RAIL
-                    // // =========================================
+                    // // // =========================================
+                    // // // LEFT TAB RAIL
+                    // // // =========================================
 
                     // Rectangle {
                     //     id: tabRail
@@ -1012,120 +661,65 @@ Scope {
                     //     }
                     // }
 
-
-                    // =========================================
                     // PAGE AREA
-                    // =========================================
-
                     Item {
-                        Layout.fillWidth:
-                            true
+                        Layout.fillWidth: true
 
-
-                        Layout.fillHeight:
-                            true
-
+                        Layout.fillHeight: true
 
                         StackLayout {
-                            anchors.fill:
-                                parent
+                            anchors.fill: parent
 
+                            currentIndex: root.pageIndex( root.currentPage)
 
-                            currentIndex:
-                                root.pageIndex(
-                                    root.currentPage
-                                )
-
-
-                            // =================================
                             // NOTIFICATIONS
-                            // =================================
-
                             Item {
                                 Text {
-                                    anchors.centerIn:
-                                        parent
+                                    anchors.centerIn: parent
 
+                                    text: "Notifications"
 
-                                    text:
-                                        "Notifications"
+                                    color: Colours.text
 
+                                    font.family: Theme.fontFamily
 
-                                    color:
-                                        Colours.text
-
-
-                                    font.family:
-                                        Theme.fontFamily
-
-
-                                    font.pixelSize:
-                                        18
+                                    font.pixelSize: 18
                                 }
                             }
 
-
-                            // =================================
                             // WI-FI
-                            // =================================
-
                             Item {
                                 Text {
-                                    anchors.centerIn:
-                                        parent
+                                    anchors.centerIn: parent
 
+                                    text: "Wi-Fi"
 
-                                    text:
-                                        "Wi-Fi"
+                                    color: Colours.text
 
+                                    font.family: Theme.fontFamily
 
-                                    color:
-                                        Colours.text
-
-
-                                    font.family:
-                                        Theme.fontFamily
-
-
-                                    font.pixelSize:
-                                        18
+                                    font.pixelSize: 18
                                 }
                             }
 
-
-                            // =================================
                             // MICROPHONE
-                            // =================================
-
                             Item {
                                 Text {
-                                    anchors.centerIn:
-                                        parent
+                                    anchors.centerIn: parent
 
+                                    text: "Microphone"
 
-                                    text:
-                                        "Microphone"
+                                    color: Colours.text
 
+                                    font.family: Theme.fontFamily
 
-                                    color:
-                                        Colours.text
-
-
-                                    font.family:
-                                        Theme.fontFamily
-
-
-                                    font.pixelSize:
-                                        18
+                                    font.pixelSize: 18
                                 }
                             }
 
-
-                            // =================================
                             // VOLUME
-                            // =================================
-
                             VolumeTab {
+                                
                             }
                         }
                     }
