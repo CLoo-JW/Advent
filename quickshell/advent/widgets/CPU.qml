@@ -4,6 +4,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Effects
+import QtQuick.Shapes
 
 import Quickshell
 import Quickshell.Widgets
@@ -141,87 +142,63 @@ Rectangle {
                     }
                 }
 
-                Canvas {
+                Shape {
                     id: usage
 
                     anchors.fill: parent
 
-                    onPaint: {
-                        const ctx = getContext("2d");
+                    preferredRendererType: Shape.CurveRenderer
 
-                        ctx.clearRect(0, 0, width, height);
+                    readonly property real radius: (Math.min(width, height) / 2) - (cpuUsage.lineWidth / 2)
+                    readonly property real gap: cpuUsage.gapDegrees
+                    readonly property real fullSweep: 360 - (gap * 2)
+                    readonly property real clamped: Math.max(0, Math.min(cpuUsage.maxValue, cpuUsage.value))
+                    readonly property real progressSweep: (clamped / cpuUsage.maxValue) * fullSweep
+                    readonly property real startDeg: -90 + (gap / 2)
 
-                        const cx = width / 2;
+                    // Remaining grey part
+                    ShapePath {
+                        strokeColor: usage.clamped < cpuUsage.maxValue
+                                        ? cpuUsage.remainingColour
+                                        : "transparent"
+                        strokeWidth: cpuUsage.lineWidth
+                        
+                        fillColor: "transparent"
 
-                        const cy = height / 2;
+                        capStyle: ShapePath.RoundCap
 
-                        const radius = Math.min(width, height) / 2 - cpuUsage.lineWidth / 2;
+                        PathAngleArc {
+                            centerX: usage.width / 2
+                            centerY: usage.height / 2
 
-                        const fullCircle = Math.PI * 2;
+                            radiusX: usage.radius
+                            radiusY: usage.radius
 
-                        const startAngle = -Math.PI / 2;
-
-                        const clampedValue = Math.max(0, Math.min(cpuUsage.maxValue, cpuUsage.value));
-
-                        const gapAngle = cpuUsage.gapDegrees * Math.PI / 180;
-
-                        // There are TWO gaps
-                        const drawableCircle = fullCircle - (gapAngle * 2);
-
-                        // Percentage of the drawable part
-                        const progressSweep = (clampedValue / cpuUsage.maxValue) * drawableCircle;
-
-                        const remainingSweep = ((cpuUsage.maxValue - clampedValue) / cpuUsage.maxValue) * drawableCircle;
-
-                        ctx.lineWidth = cpuUsage.lineWidth;
-
-                        ctx.lineCap = "round";
-
-                        // Progress
-                        if (clampedValue > 0) {
-                            const progressStart = startAngle + gapAngle / 2;
-
-                            const progressEnd = progressStart + progressSweep;
-
-                            ctx.beginPath();
-
-                            ctx.strokeStyle = cpuUsage.progressColour;
-
-                            ctx.arc(
-                                cx,
-                                cy,
-                                radius,
-                                progressStart,
-                                progressEnd
-                            );
-
-                            ctx.stroke();
+                            startAngle: usage.startDeg + usage.progressSweep + usage.gap
+                            sweepAngle: usage.fullSweep - usage.progressSweep
                         }
+                    }
 
+                    // Coloured progress part
+                    ShapePath {
+                        strokeColor: usage.clamped > 0
+                                        ? cpuUsage.progressColour
+                                        : "transparent"
+                        strokeWidth: cpuUsage.lineWidth
 
-                        // Remaining circle
-                        if (clampedValue < cpuUsage.maxValue) {
-                            const progressStart = startAngle + gapAngle / 2;
+                        fillColor: "transparent"
 
-                            const progressEnd = progressStart + progressSweep;
+                        capStyle: ShapePath.RoundCap
 
-                            const remainingStart = progressEnd + gapAngle;
+                        PathAngleArc {
+                            centerX: usage.width / 2
+                            centerY: usage.height / 2
 
-                            const remainingEnd = remainingStart + remainingSweep;
+                            radiusX: usage.radius
+                            radiusY: usage.radius
 
-                            ctx.beginPath();
-
-                            ctx.strokeStyle = cpuUsage.remainingColour;
-
-                            ctx.arc(
-                                cx,
-                                cy,
-                                radius,
-                                remainingStart,
-                                remainingEnd
-                            );
-
-                            ctx.stroke();
+                            startAngle: usage.startDeg
+                            sweepAngle: usage.progressSweep
                         }
                     }
                 }
@@ -240,16 +217,6 @@ Rectangle {
                     style: Text.Outline
                     styleColor: "#000000"
                 }
-
-                onValueChanged: usage.requestPaint()
-
-                onGapDegreesChanged: usage.requestPaint()
-
-                onLineWidthChanged: usage.requestPaint()
-
-                onProgressColourChanged: usage.requestPaint()
-
-                onRemainingColourChanged: usage.requestPaint()
             }
 
             Item {
@@ -312,7 +279,7 @@ Rectangle {
                         startColor.a + (endColor.a - startColor.a) * amount
                     );
                 }
-
+                
 
                 Behavior on value {
                     NumberAnimation {
@@ -321,86 +288,63 @@ Rectangle {
                     }
                 }
 
-                Canvas {
+                Shape {
                     id: temperature
 
                     anchors.fill: parent
 
-                    onPaint: {
-                        const ctx = getContext("2d");
+                    preferredRendererType: Shape.CurveRenderer
 
-                        ctx.clearRect(0, 0, width, height);
+                    readonly property real radius: (Math.min(width, height) / 2) - (cpuTemperature.lineWidth / 2)
+                    readonly property real gap: cpuTemperature.gapDegrees
+                    readonly property real fullSweep: 360 - (gap * 2)
+                    readonly property real clamped: Math.max(0, Math.min(cpuTemperature.maxValue, cpuTemperature.value))
+                    readonly property real progressSweep: (clamped / cpuTemperature.maxValue) * fullSweep
+                    readonly property real startDeg: -90 + (gap / 2)
 
-                        const cx = width / 2;
+                    // Remaining grey part
+                    ShapePath {
+                        strokeColor: temperature.clamped < cpuTemperature.maxValue
+                                        ? cpuTemperature.remainingColour
+                                        : "transparent"
+                        strokeWidth: cpuTemperature.lineWidth
+                        
+                        fillColor: "transparent"
 
-                        const cy = height / 2;
+                        capStyle: ShapePath.RoundCap
 
-                        const radius = Math.min(width, height) / 2 - cpuTemperature.lineWidth / 2;
+                        PathAngleArc {
+                            centerX: temperature.width / 2
+                            centerY: temperature.height / 2
 
-                        const fullCircle = Math.PI * 2;
+                            radiusX: temperature.radius
+                            radiusY: temperature.radius
 
-                        const startAngle = -Math.PI / 2;
-
-                        const clampedValue = Math.max(0, Math.min(cpuTemperature.maxValue, cpuTemperature.value));
-
-                        const gapAngle = cpuTemperature.gapDegrees * Math.PI / 180;
-
-                        // There are TWO gaps
-                        const drawableCircle = fullCircle - (gapAngle * 2);
-
-                        // Percentage of the drawable part
-                        const progressSweep = (clampedValue / cpuTemperature.maxValue) * drawableCircle;
-
-                        const remainingSweep = ((cpuTemperature.maxValue - clampedValue) / cpuTemperature.maxValue) * drawableCircle;
-
-                        ctx.lineWidth = cpuTemperature.lineWidth;
-
-                        ctx.lineCap = "round";
-
-                        // Progress
-                        if (clampedValue > 0) {
-                            const progressStart = startAngle + gapAngle / 2;
-
-                            const progressEnd = progressStart + progressSweep;
-
-                            ctx.beginPath();
-
-                            ctx.strokeStyle = cpuTemperature.progressColour;
-
-                            ctx.arc(
-                                cx,
-                                cy,
-                                radius,
-                                progressStart,
-                                progressEnd
-                            );
-
-                            ctx.stroke();
+                            startAngle: temperature.startDeg + temperature.progressSweep + temperature.gap
+                            sweepAngle: temperature.fullSweep - temperature.progressSweep
                         }
+                    }
 
-                        // Remaining circle
-                        if (clampedValue < cpuTemperature.maxValue) {
-                            const progressStart = startAngle + gapAngle / 2;
+                    // Coloured progress part
+                    ShapePath {
+                        strokeColor: temperature.clamped > 0
+                                        ? cpuTemperature.progressColour
+                                        : "transparent"
+                        strokeWidth: cpuTemperature.lineWidth
 
-                            const progressEnd = progressStart + progressSweep;
+                        fillColor: "transparent"
 
-                            const remainingStart = progressEnd + gapAngle;
+                        capStyle: ShapePath.RoundCap
 
-                            const remainingEnd = remainingStart + remainingSweep;
+                        PathAngleArc {
+                            centerX: temperature.width / 2
+                            centerY: temperature.height / 2
 
-                            ctx.beginPath();
+                            radiusX: temperature.radius
+                            radiusY: temperature.radius
 
-                            ctx.strokeStyle = cpuTemperature.remainingColour;
-
-                            ctx.arc(
-                                cx,
-                                cy,
-                                radius,
-                                remainingStart,
-                                remainingEnd
-                            );
-
-                            ctx.stroke();
+                            startAngle: temperature.startDeg
+                            sweepAngle: temperature.progressSweep
                         }
                     }
                 }
@@ -422,12 +366,6 @@ Rectangle {
                     style: Text.Outline
                     styleColor: "#000000"
                 }
-
-                onValueChanged: temperature.requestPaint()
-                onGapDegreesChanged: temperature.requestPaint()
-                onLineWidthChanged: temperature.requestPaint()
-                onProgressColourChanged: temperature.requestPaint()
-                onRemainingColourChanged: temperature.requestPaint()
             }
         }
     }

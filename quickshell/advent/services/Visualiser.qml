@@ -47,26 +47,15 @@ Singleton {
             splitMarker: "\n"
 
             onRead: data => {
-                const text = data.trim();
-
-                if (text === "") {
-                    return;
-                }
-
-                const parts = text.split(";");
+                const parts = data.split(";");
+                const newValues = [];
 
                 if (parts.length < root.barCount) {
                     return;
                 }
 
-                const newValues = [];
-
                 for (let i = 0; i < root.barCount; i++) {
-                    const raw = Number(parts[i]);
-
-                    const normalized = Math.max(0, Math.min( 1, raw / 1000));
-
-                    newValues.push(normalized);
+                    newValues.push(Math.min(1, (parts[i] | 0) / 1000));
                 }
 
                 root.values = newValues;

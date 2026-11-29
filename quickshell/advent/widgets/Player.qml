@@ -103,6 +103,12 @@ Rectangle {
 
                         source: Media.artUrl
 
+                        sourceSize: Qt.size(176, 176)
+
+                        cache: false
+
+                        asynchronous: true
+
                         fillMode: Image.PreserveAspectCrop
 
                         smooth: true

@@ -4,6 +4,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Effects
+import QtQuick.Shapes
 
 import Quickshell
 import Quickshell.Widgets
@@ -150,86 +151,63 @@ Rectangle {
                     }
                 }
 
-                Canvas {
+                Shape {
                     id: usage
 
                     anchors.fill: parent
 
-                    onPaint: {
-                        const ctx = getContext("2d");
+                    preferredRendererType: Shape.CurveRenderer
 
-                        ctx.clearRect(0, 0, width, height);
+                    readonly property real radius: (Math.min(width, height) / 2) - (gpuUsage.lineWidth / 2)
+                    readonly property real gap: gpuUsage.gapDegrees
+                    readonly property real fullSweep: 360 - (gap * 2)
+                    readonly property real clamped: Math.max(0, Math.min(gpuUsage.maxValue, gpuUsage.value))
+                    readonly property real progressSweep: (clamped / gpuUsage.maxValue) * fullSweep
+                    readonly property real startDeg: -90 + (gap / 2)
 
-                        const cx = width / 2;
+                    // Remaining grey part
+                    ShapePath {
+                        strokeColor: usage.clamped < gpuUsage.maxValue
+                                        ? gpuUsage.remainingColour
+                                        : "transparent"
+                        strokeWidth: gpuUsage.lineWidth
+                        
+                        fillColor: "transparent"
 
-                        const cy = height / 2;
+                        capStyle: ShapePath.RoundCap
 
-                        const radius = Math.min(width, height) / 2 - gpuUsage.lineWidth / 2;
+                        PathAngleArc {
+                            centerX: usage.width / 2
+                            centerY: usage.height / 2
 
-                        const fullCircle = Math.PI * 2;
+                            radiusX: usage.radius
+                            radiusY: usage.radius
 
-                        const startAngle = -Math.PI / 2;
-
-                        const clampedValue = Math.max(0, Math.min(gpuUsage.maxValue, gpuUsage.value));
-
-                        const gapAngle = gpuUsage.gapDegrees * Math.PI / 180;
-
-                        // There are TWO gaps
-                        const drawableCircle = fullCircle - (gapAngle * 2);
-
-                        // Percentage of the drawable part
-                        const progressSweep = (clampedValue / gpuUsage.maxValue) * drawableCircle;
-
-                        const remainingSweep = ((gpuUsage.maxValue - clampedValue) / gpuUsage.maxValue) * drawableCircle;
-
-                        ctx.lineWidth = gpuUsage.lineWidth;
-
-                        ctx.lineCap = "round";
-
-                        // Progress
-                        if (clampedValue > 0) {
-                            const progressStart = startAngle + gapAngle / 2;
-
-                            const progressEnd = progressStart + progressSweep;
-
-                            ctx.beginPath();
-
-                            ctx.strokeStyle = gpuUsage.progressColour;
-
-                            ctx.arc(
-                                cx,
-                                cy,
-                                radius,
-                                progressStart,
-                                progressEnd
-                            );
-
-                            ctx.stroke();
+                            startAngle: usage.startDeg + usage.progressSweep + usage.gap
+                            sweepAngle: usage.fullSweep - usage.progressSweep
                         }
+                    }
 
-                        // Remaining circle
-                        if (clampedValue < gpuUsage.maxValue) {
-                            const progressStart = startAngle + gapAngle / 2;
+                    // Coloured progress part
+                    ShapePath {
+                        strokeColor: usage.clamped > 0
+                                        ? gpuUsage.progressColour
+                                        : "transparent"
+                        strokeWidth: gpuUsage.lineWidth
 
-                            const progressEnd = progressStart + progressSweep;
+                        fillColor: "transparent"
 
-                            const remainingStart = progressEnd + gapAngle;
+                        capStyle: ShapePath.RoundCap
 
-                            const remainingEnd = remainingStart + remainingSweep;
+                        PathAngleArc {
+                            centerX: usage.width / 2
+                            centerY: usage.height / 2
 
-                            ctx.beginPath();
+                            radiusX: usage.radius
+                            radiusY: usage.radius
 
-                            ctx.strokeStyle = gpuUsage.remainingColour;
-
-                            ctx.arc(
-                                cx,
-                                cy,
-                                radius,
-                                remainingStart,
-                                remainingEnd
-                            );
-
-                            ctx.stroke();
+                            startAngle: usage.startDeg
+                            sweepAngle: usage.progressSweep
                         }
                     }
                 }
@@ -248,16 +226,6 @@ Rectangle {
                     style: Text.Outline
                     styleColor: "#000000"
                 }
-
-                onValueChanged: usage.requestPaint()
-
-                onGapDegreesChanged: usage.requestPaint()
-
-                onLineWidthChanged: usage.requestPaint()
-
-                onProgressColourChanged: usage.requestPaint()
-
-                onRemainingColourChanged: usage.requestPaint()
             }
 
             Item {
@@ -329,86 +297,63 @@ Rectangle {
                     }
                 }
 
-                Canvas {
+                Shape {
                     id: temperature
 
                     anchors.fill: parent
 
-                    onPaint: {
-                        const ctx = getContext("2d");
+                    preferredRendererType: Shape.CurveRenderer
 
-                        ctx.clearRect(0, 0, width, height);
+                    readonly property real radius: (Math.min(width, height) / 2) - (gpuTemperature.lineWidth / 2)
+                    readonly property real gap: gpuTemperature.gapDegrees
+                    readonly property real fullSweep: 360 - (gap * 2)
+                    readonly property real clamped: Math.max(0, Math.min(gpuTemperature.maxValue, gpuTemperature.value))
+                    readonly property real progressSweep: (clamped / gpuTemperature.maxValue) * fullSweep
+                    readonly property real startDeg: -90 + (gap / 2)
 
-                        const cx = width / 2;
+                    // Remaining grey part
+                    ShapePath {
+                        strokeColor: temperature.clamped < gpuTemperature.maxValue
+                                        ? gpuTemperature.remainingColour
+                                        : "transparent"
+                        strokeWidth: gpuTemperature.lineWidth
+                        
+                        fillColor: "transparent"
 
-                        const cy = height / 2;
+                        capStyle: ShapePath.RoundCap
 
-                        const radius = Math.min(width, height) / 2 - gpuTemperature.lineWidth / 2;
+                        PathAngleArc {
+                            centerX: temperature.width / 2
+                            centerY: temperature.height / 2
 
-                        const fullCircle = Math.PI * 2;
+                            radiusX: temperature.radius
+                            radiusY: temperature.radius
 
-                        const startAngle = -Math.PI / 2;
-
-                        const clampedValue = Math.max(0, Math.min(gpuTemperature.maxValue, gpuTemperature.value));
-
-                        const gapAngle = gpuTemperature.gapDegrees * Math.PI / 180;
-
-                        // There are TWO gaps
-                        const drawableCircle = fullCircle - (gapAngle * 2);
-
-                        // Percentage of the drawable part
-                        const progressSweep = (clampedValue / gpuTemperature.maxValue) * drawableCircle;
-
-                        const remainingSweep = ((gpuTemperature.maxValue - clampedValue) / gpuTemperature.maxValue) * drawableCircle;
-
-                        ctx.lineWidth = gpuTemperature.lineWidth;
-
-                        ctx.lineCap = "round";
-
-                        // Progress
-                        if (clampedValue > 0) {
-                            const progressStart = startAngle + gapAngle / 2;
-
-                            const progressEnd = progressStart + progressSweep;
-
-                            ctx.beginPath();
-
-                            ctx.strokeStyle = gpuTemperature.progressColour;
-
-                            ctx.arc(
-                                cx,
-                                cy,
-                                radius,
-                                progressStart,
-                                progressEnd
-                            );
-
-                            ctx.stroke();
+                            startAngle: temperature.startDeg + temperature.progressSweep + temperature.gap
+                            sweepAngle: temperature.fullSweep - temperature.progressSweep
                         }
+                    }
 
-                        // Remaining circle
-                        if (clampedValue < gpuTemperature.maxValue) {
-                            const progressStart = startAngle + gapAngle / 2;
+                    // Coloured progress part
+                    ShapePath {
+                        strokeColor: temperature.clamped > 0
+                                        ? gpuTemperature.progressColour
+                                        : "transparent"
+                        strokeWidth: gpuTemperature.lineWidth
 
-                            const progressEnd = progressStart + progressSweep;
+                        fillColor: "transparent"
 
-                            const remainingStart = progressEnd + gapAngle;
+                        capStyle: ShapePath.RoundCap
 
-                            const remainingEnd = remainingStart + remainingSweep;
+                        PathAngleArc {
+                            centerX: temperature.width / 2
+                            centerY: temperature.height / 2
 
-                            ctx.beginPath();
+                            radiusX: temperature.radius
+                            radiusY: temperature.radius
 
-                            ctx.strokeStyle = gpuTemperature.remainingColour;
-
-                            ctx.arc(
-                                cx,
-                                cy,
-                                radius,
-                                remainingStart,
-                                remainingEnd
-                            );
-
-                            ctx.stroke();
+                            startAngle: temperature.startDeg
+                            sweepAngle: temperature.progressSweep
                         }
                     }
                 }
@@ -430,12 +375,6 @@ Rectangle {
                     style: Text.Outline
                     styleColor: "#000000"
                 }
-
-                onValueChanged: temperature.requestPaint()
-                onGapDegreesChanged: temperature.requestPaint()
-                onLineWidthChanged: temperature.requestPaint()
-                onProgressColourChanged: temperature.requestPaint()
-                onRemainingColourChanged: temperature.requestPaint()
             }
         }
     }
