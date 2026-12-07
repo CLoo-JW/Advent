@@ -139,11 +139,11 @@ Scope {
 
         // The native PopupWindow needs to exist before
         // HyprlandFocusGrab can grab it.
-        popup.visible = true;
+        popup.item.visible = true;
 
         // Recalculate position using the current
         // Control {} widget.
-        popup.anchor.updateAnchor();
+        popup.item.anchor.updateAnchor();
 
         // openTimer.start();
 
@@ -181,7 +181,7 @@ Scope {
         // Same page clicked while open:
         //
         // close it.
-        if (popup.visible && contentShown && currentPage === page && anchorItem === item) {
+        if (popup.item.visible && contentShown && currentPage === page && anchorItem === item) {
             close();
 
             return;
@@ -190,7 +190,7 @@ Scope {
         // Popup already open but another tab was requested.
         //
         // Just switch pages instead of reopening the window.
-        if (popup.visible && contentShown && anchorItem === item) {
+        if (popup.item.visible && contentShown && anchorItem === item) {
             currentPage = page;
 
             return;
@@ -202,7 +202,7 @@ Scope {
 
     // CLOSE
     function close() {
-        if (!popup.visible || !contentShown) {
+        if (!popup.item.visible || !contentShown) {
             return;
         }
 
@@ -260,7 +260,7 @@ Scope {
         repeat: false
 
         onTriggered: {
-            popup.visible = false;
+            popup.item.visible = false;
 
             focusGrab.active = false;
         }
@@ -300,426 +300,431 @@ Scope {
         onCleared: {
             // Ignore cleared events caused by us manually
             // releasing the grab during an existing close.
-            if (popup.visible && root.contentShown) {
+            if (popup.item.visible && root.contentShown) {
                 root.close();
             }
         }
     }
 
-    // POPUP WINDOW
-    PopupWindow {
+    LazyLoader {
         id: popup
 
-        // SIZE
-        implicitWidth: root.bodyWidth
-        implicitHeight: root.connectorHeight + root.bodyHeight
+        loading: true
 
-        color: "transparent"
+        // POPUP WINDOW
+        PopupWindow {
 
-        visible: false
+            // SIZE
+            implicitWidth: root.bodyWidth
+            implicitHeight: root.connectorHeight + root.bodyHeight
 
-        // IMPORTANT
-        //
-        // MUST be false.
-        //
-        // If this is true, PopupWindow itself hides immediately
-        // when clicking outside and bypasses close().
-        //
-        // HyprlandFocusGrab above handles outside clicks.
-        grabFocus: false
+            color: "transparent"
 
-        // ANCHOR
-        anchor.item: root.anchorItem
+            visible: false
 
-        anchor.edges: Edges.Bottom | Edges.Right
-
-        anchor.gravity: Edges.Bottom | Edges.Left
-
-        anchor.adjustment: PopupAdjustment.SlideX | PopupAdjustment.SlideY
-
-        anchor.margins.top: 0
-
-        // WINDOW VISIBILITY
-        onVisibleChanged: {
-            if (!visible) {
-                // Reset all state if the native window is
-                // somehow closed externally.
-                root.contentShown = false;
-
-                focusGrab.active = false;
-            }
-        }
-
-        // ANIMATED CONTENT
-        Item {
-            id: animatedContent
-
-
-            anchors.fill: parent
-
-            // Popup expands from the Control widget,
-            // which is on the top-right.
-            transformOrigin: Item.TopRight
-
-            // SCALE
-            scale: root.contentShown
-                    ? 1.0
-                    : 0.10
-
-            // OPACITY
-            opacity: root.contentShown
-                      ? 1.0
-                      : 0.0
-
-            // SCALE ANIMATION
+            // IMPORTANT
             //
-            // OPEN:
+            // MUST be false.
             //
-            //     0.10 → 1.0
-            //     OutCubic
+            // If this is true, PopupWindow itself hides immediately
+            // when clicking outside and bypasses close().
             //
-            // CLOSE:
-            //
-            //     1.0 → 0.10
-            //     InCubic
-            Behavior on scale {
-                NumberAnimation {
-                    duration: 400
+            // HyprlandFocusGrab above handles outside clicks.
+            grabFocus: false
 
-                    easing.type: Easing.OutCubic
+            // ANCHOR
+            anchor.item: root.anchorItem
+
+            anchor.edges: Edges.Bottom | Edges.Right
+
+            anchor.gravity: Edges.Bottom | Edges.Left
+
+            anchor.adjustment: PopupAdjustment.SlideX | PopupAdjustment.SlideY
+
+            anchor.margins.top: 0
+
+            // WINDOW VISIBILITY
+            onVisibleChanged: {
+                if (!visible) {
+                    // Reset all state if the native window is
+                    // somehow closed externally.
+                    root.contentShown = false;
+
+                    focusGrab.active = false;
                 }
             }
 
-            // OPACITY ANIMATION
-            Behavior on opacity {
-                NumberAnimation {
-                    duration: 400
+            // ANIMATED CONTENT
+            Item {
+                id: animatedContent
 
-                    easing.type:Easing.OutCubic
-                }
-            }
-
-            // OUTER SHELL
-            Shape {
-                id: outerShell
 
                 anchors.fill: parent
 
-                preferredRendererType: Shape.CurveRenderer
+                // Popup expands from the Control widget,
+                // which is on the top-right.
+                transformOrigin: Item.TopRight
 
-                ShapePath {
-                    strokeColor: "transparent"
+                // SCALE
+                scale: root.contentShown
+                        ? 1.0
+                        : 0.10
 
-                    fillColor: root.outerColour
+                // OPACITY
+                opacity: root.contentShown
+                        ? 1.0
+                        : 0.0
 
-                    // CONNECTOR TOP-LEFT
-                    startX: root.connectorLeft
+                // SCALE ANIMATION
+                //
+                // OPEN:
+                //
+                //     0.10 → 1.0
+                //     OutCubic
+                //
+                // CLOSE:
+                //
+                //     1.0 → 0.10
+                //     InCubic
+                Behavior on scale {
+                    NumberAnimation {
+                        duration: 400
 
-                    startY:
-                        0
-
-                    // CONNECTOR TOP
-                    PathLine {
-                        x: animatedContent.width
-
-                        y: 0
-                    }
-
-                    // RIGHT SIDE
-                    PathLine {
-                        x: animatedContent.width
-
-                        y: animatedContent.height - root.outerRadius
-                    }
-
-                    // BOTTOM-RIGHT
-                    PathQuad {
-                        controlX: animatedContent.width
-
-                        controlY: animatedContent.height
-
-                        x: animatedContent.width - root.outerRadius
-
-                        y: animatedContent.height
-                    }
-
-                    // BOTTOM EDGE
-                    PathLine {
-                        x: root.outerRadius
-
-
-                        y: animatedContent.height
-                    }
-
-                    // BOTTOM-LEFT
-                    PathQuad {
-                        controlX: 0
-
-                        controlY: animatedContent.height
-
-                        x: 0
-
-                        y: animatedContent.height - root.outerRadius
-                    }
-
-                    // LEFT SIDE
-                    PathLine {
-                        x: 0
-
-                        y: root.connectorHeight + root.outerRadius
-                    }
-
-                    // BODY TOP-LEFT
-                    PathQuad {
-                        controlX: 0
-
-                        controlY: root.connectorHeight
-
-                        x: root.outerRadius
-
-                        y: root.connectorHeight
-                    }
-
-                    // BODY TOP
-                    PathLine {
-                        x: root.connectorLeft
-
-                        y: root.connectorHeight
-                    }
-
-                    // CONNECTOR LEFT
-                    //
-                    // Sharp 90 degree corner.
-                    PathLine {
-                        x: root.connectorLeft
-
-                        y: 0
+                        easing.type: Easing.OutCubic
                     }
                 }
-            }
 
-            // INNER DARK BODY
-            Rectangle {
-                id: innerBackground
+                // OPACITY ANIMATION
+                Behavior on opacity {
+                    NumberAnimation {
+                        duration: 400
 
-                x: root.innerMargin
+                        easing.type:Easing.OutCubic
+                    }
+                }
 
-                y: root.connectorHeight + root.innerMargin
+                // OUTER SHELL
+                Shape {
+                    id: outerShell
 
-                width: parent.width - root.innerMargin * 2
-
-                height: root.bodyHeight - root.innerMargin * 2
-
-                radius: root.outerRadius - 7
-
-                color: root.innerColour
-
-                border.width: 1
-
-                border.color: Qt.rgba(
-                                Colours.surfaceVariant.r,
-                                Colours.surfaceVariant.g,
-                                Colours.surfaceVariant.b,
-                                0.20
-                            )
-
-                antialiasing: true
-
-                // CONTROL CENTER CONTENT
-                RowLayout {
                     anchors.fill: parent
 
-                    anchors.margins: 14
+                    preferredRendererType: Shape.CurveRenderer
 
-                    // spacing: 14
+                    ShapePath {
+                        strokeColor: "transparent"
 
-                    // // // =========================================
-                    // // // LEFT TAB RAIL
-                    // // // =========================================
+                        fillColor: root.outerColour
 
-                    // Rectangle {
-                    //     id: tabRail
+                        // CONNECTOR TOP-LEFT
+                        startX: root.connectorLeft
 
+                        startY:
+                            0
 
-                    //     Layout.preferredWidth:
-                    //         62
+                        // CONNECTOR TOP
+                        PathLine {
+                            x: animatedContent.width
 
+                            y: 0
+                        }
 
-                    //     Layout.fillHeight:
-                    //         true
+                        // RIGHT SIDE
+                        PathLine {
+                            x: animatedContent.width
 
+                            y: animatedContent.height - root.outerRadius
+                        }
 
-                    //     radius:
-                    //         width / 2
+                        // BOTTOM-RIGHT
+                        PathQuad {
+                            controlX: animatedContent.width
 
+                            controlY: animatedContent.height
 
-                    //     color:
-                    //         "transparent"
+                            x: animatedContent.width - root.outerRadius
 
+                            y: animatedContent.height
+                        }
 
-                    //     border.width:
-                    //         3
-
-
-                    //     border.color:
-                    //         Colours.surfaceVariant
-
-
-                    //     ColumnLayout {
-                    //         anchors {
-                    //             top:
-                    //                 parent.top
-
-
-                    //             horizontalCenter:
-                    //                 parent.horizontalCenter
+                        // BOTTOM EDGE
+                        PathLine {
+                            x: root.outerRadius
 
 
-                    //             topMargin:
-                    //                 18
-                    //         }
+                            y: animatedContent.height
+                        }
+
+                        // BOTTOM-LEFT
+                        PathQuad {
+                            controlX: 0
+
+                            controlY: animatedContent.height
+
+                            x: 0
+
+                            y: animatedContent.height - root.outerRadius
+                        }
+
+                        // LEFT SIDE
+                        PathLine {
+                            x: 0
+
+                            y: root.connectorHeight + root.outerRadius
+                        }
+
+                        // BODY TOP-LEFT
+                        PathQuad {
+                            controlX: 0
+
+                            controlY: root.connectorHeight
+
+                            x: root.outerRadius
+
+                            y: root.connectorHeight
+                        }
+
+                        // BODY TOP
+                        PathLine {
+                            x: root.connectorLeft
+
+                            y: root.connectorHeight
+                        }
+
+                        // CONNECTOR LEFT
+                        //
+                        // Sharp 90 degree corner.
+                        PathLine {
+                            x: root.connectorLeft
+
+                            y: 0
+                        }
+                    }
+                }
+
+                // INNER DARK BODY
+                Rectangle {
+                    id: innerBackground
+
+                    x: root.innerMargin
+
+                    y: root.connectorHeight + root.innerMargin
+
+                    width: parent.width - root.innerMargin * 2
+
+                    height: root.bodyHeight - root.innerMargin * 2
+
+                    radius: root.outerRadius - 7
+
+                    color: root.innerColour
+
+                    border.width: 1
+
+                    border.color: Qt.rgba(
+                                    Colours.surfaceVariant.r,
+                                    Colours.surfaceVariant.g,
+                                    Colours.surfaceVariant.b,
+                                    0.20
+                                )
+
+                    antialiasing: true
+
+                    // CONTROL CENTER CONTENT
+                    RowLayout {
+                        anchors.fill: parent
+
+                        anchors.margins: 14
+
+                        // spacing: 14
+
+                        // // // =========================================
+                        // // // LEFT TAB RAIL
+                        // // // =========================================
+
+                        // Rectangle {
+                        //     id: tabRail
 
 
-                    //         spacing:
-                    //             10
+                        //     Layout.preferredWidth:
+                        //         62
 
 
-                    //         Repeater {
-                    //             model:
-                    //                 root.pages
+                        //     Layout.fillHeight:
+                        //         true
 
 
-                    //             delegate: Rectangle {
-                    //                 required property int index
-                    //                 required property var modelData
+                        //     radius:
+                        //         width / 2
 
 
-                    //                 readonly property bool selected:
-                    //                     root.currentPage
-                    //                     === modelData.key
+                        //     color:
+                        //         "transparent"
 
 
-                    //                 Layout.preferredWidth:
-                    //                     44
+                        //     border.width:
+                        //         3
 
 
-                    //                 Layout.preferredHeight:
-                    //                     54
+                        //     border.color:
+                        //         Colours.surfaceVariant
 
 
-                    //                 radius:
-                    //                     12
+                        //     ColumnLayout {
+                        //         anchors {
+                        //             top:
+                        //                 parent.top
 
 
-                    //                 color:
-                    //                     selected
-                    //                     ? Qt.rgba(
-                    //                         Colours.surfaceVariant.r,
-                    //                         Colours.surfaceVariant.g,
-                    //                         Colours.surfaceVariant.b,
-                    //                         0.65
-                    //                     )
-                    //                     : "transparent"
+                        //             horizontalCenter:
+                        //                 parent.horizontalCenter
 
 
-                    //                 IconImage {
-                    //                     anchors.centerIn:
-                    //                         parent
+                        //             topMargin:
+                        //                 18
+                        //         }
 
 
-                    //                     implicitWidth:
-                    //                         24
+                        //         spacing:
+                        //             10
 
 
-                    //                     implicitHeight:
-                    //                         24
+                        //         Repeater {
+                        //             model:
+                        //                 root.pages
 
 
-                    //                     source:
-                    //                         Quickshell.iconPath(
-                    //                             modelData.icon
-                    //                         )
-                    //                 }
+                        //             delegate: Rectangle {
+                        //                 required property int index
+                        //                 required property var modelData
 
 
-                    //                 MouseArea {
-                    //                     anchors.fill:
-                    //                         parent
+                        //                 readonly property bool selected:
+                        //                     root.currentPage
+                        //                     === modelData.key
 
 
-                    //                     cursorShape:
-                    //                         Qt.PointingHandCursor
+                        //                 Layout.preferredWidth:
+                        //                     44
 
 
-                    //                     onClicked: {
-                    //                         root.currentPage =
-                    //                             modelData.key;
-                    //                     }
-                    //                 }
-                    //             }
-                    //         }
-                    //     }
-                    // }
+                        //                 Layout.preferredHeight:
+                        //                     54
 
-                    // PAGE AREA
-                    Item {
-                        Layout.fillWidth: true
 
-                        Layout.fillHeight: true
+                        //                 radius:
+                        //                     12
 
-                        StackLayout {
-                            anchors.fill: parent
 
-                            currentIndex: root.pageIndex( root.currentPage)
+                        //                 color:
+                        //                     selected
+                        //                     ? Qt.rgba(
+                        //                         Colours.surfaceVariant.r,
+                        //                         Colours.surfaceVariant.g,
+                        //                         Colours.surfaceVariant.b,
+                        //                         0.65
+                        //                     )
+                        //                     : "transparent"
 
-                            // NOTIFICATIONS
-                            Item {
-                                Text {
-                                    anchors.centerIn: parent
 
-                                    text: "Notifications"
+                        //                 IconImage {
+                        //                     anchors.centerIn:
+                        //                         parent
 
-                                    color: Colours.text
 
-                                    font.family: Theme.fontFamily
+                        //                     implicitWidth:
+                        //                         24
 
-                                    font.pixelSize: 18
+
+                        //                     implicitHeight:
+                        //                         24
+
+
+                        //                     source:
+                        //                         Quickshell.iconPath(
+                        //                             modelData.icon
+                        //                         )
+                        //                 }
+
+
+                        //                 MouseArea {
+                        //                     anchors.fill:
+                        //                         parent
+
+
+                        //                     cursorShape:
+                        //                         Qt.PointingHandCursor
+
+
+                        //                     onClicked: {
+                        //                         root.currentPage =
+                        //                             modelData.key;
+                        //                     }
+                        //                 }
+                        //             }
+                        //         }
+                        //     }
+                        // }
+
+                        // PAGE AREA
+                        Item {
+                            Layout.fillWidth: true
+
+                            Layout.fillHeight: true
+
+                            StackLayout {
+                                anchors.fill: parent
+
+                                currentIndex: root.pageIndex( root.currentPage)
+
+                                // NOTIFICATIONS
+                                Item {
+                                    Text {
+                                        anchors.centerIn: parent
+
+                                        text: "Notifications"
+
+                                        color: Colours.text
+
+                                        font.family: Theme.fontFamily
+
+                                        font.pixelSize: 18
+                                    }
                                 }
-                            }
 
-                            // WI-FI
-                            Item {
-                                Text {
-                                    anchors.centerIn: parent
+                                // WI-FI
+                                Item {
+                                    Text {
+                                        anchors.centerIn: parent
 
-                                    text: "Wi-Fi"
+                                        text: "Wi-Fi"
 
-                                    color: Colours.text
+                                        color: Colours.text
 
-                                    font.family: Theme.fontFamily
+                                        font.family: Theme.fontFamily
 
-                                    font.pixelSize: 18
+                                        font.pixelSize: 18
+                                    }
                                 }
-                            }
 
-                            // MICROPHONE
-                            Item {
-                                Text {
-                                    anchors.centerIn: parent
+                                // MICROPHONE
+                                Item {
+                                    Text {
+                                        anchors.centerIn: parent
 
-                                    text: "Microphone"
+                                        text: "Microphone"
 
-                                    color: Colours.text
+                                        color: Colours.text
 
-                                    font.family: Theme.fontFamily
+                                        font.family: Theme.fontFamily
 
-                                    font.pixelSize: 18
+                                        font.pixelSize: 18
+                                    }
                                 }
-                            }
 
-                            // VOLUME
-                            VolumeTab {
-                                
+                                // VOLUME
+                                VolumeTab {
+                                    
+                                }
                             }
                         }
                     }
@@ -727,4 +732,5 @@ Scope {
             }
         }
     }
+    
 }
