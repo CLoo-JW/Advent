@@ -30,6 +30,9 @@ Scope {
     // false:
     //      popup is closing/closed
     property bool contentShown: false
+    readonly property bool popupVisible: popup.item     
+                                            ? popup.item.visible        
+                                            : false
 
     // IMPORTANT:
     //
@@ -139,6 +142,7 @@ Scope {
 
         // The native PopupWindow needs to exist before
         // HyprlandFocusGrab can grab it.
+        popup.active = true;
         popup.item.visible = true;
 
         // Recalculate position using the current
@@ -181,7 +185,7 @@ Scope {
         // Same page clicked while open:
         //
         // close it.
-        if (popup.item.visible && contentShown && currentPage === page && anchorItem === item) {
+        if (popupVisible && contentShown && currentPage === page && anchorItem === item) {
             close();
 
             return;
@@ -190,7 +194,7 @@ Scope {
         // Popup already open but another tab was requested.
         //
         // Just switch pages instead of reopening the window.
-        if (popup.item.visible && contentShown && anchorItem === item) {
+        if (popupVisible && contentShown && anchorItem === item) {
             currentPage = page;
 
             return;
@@ -202,7 +206,7 @@ Scope {
 
     // CLOSE
     function close() {
-        if (!popup.item.visible || !contentShown) {
+        if (!popupVisible || !contentShown) {
             return;
         }
 
@@ -260,7 +264,11 @@ Scope {
         repeat: false
 
         onTriggered: {
-            popup.item.visible = false;
+            if (popup.item) {
+                popup.item.visible = false;
+            }
+
+            popup.active = false;
 
             focusGrab.active = false;
         }
@@ -295,12 +303,14 @@ Scope {
     HyprlandFocusGrab {
         id: focusGrab
 
-        windows: [popup]
+        windows: popup.item 
+                    ? [popup.item]
+                    : []
 
         onCleared: {
             // Ignore cleared events caused by us manually
             // releasing the grab during an existing close.
-            if (popup.item.visible && root.contentShown) {
+            if (popupVisible && root.contentShown) {
                 root.close();
             }
         }
@@ -309,7 +319,7 @@ Scope {
     LazyLoader {
         id: popup
 
-        loading: true
+        active: false
 
         // POPUP WINDOW
         PopupWindow {
